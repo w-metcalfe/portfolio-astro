@@ -41,7 +41,7 @@ export const pageMeta = {
   projects: {
     title: 'UX & Product Design Case Studies | William Metcalfe',
     description:
-      'UX and product design case studies by William Metcalfe: a browser extension, a learning platform, a community exchange app and a brand evolution.',
+      'UX and product design case studies by William Metcalfe: an award-winning browser extension, a middle school learning platform and a community exchange app.',
   },
   gallery: {
     title: 'Design Gallery | William Metcalfe',

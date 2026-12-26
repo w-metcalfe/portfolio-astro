@@ -44,3 +44,9 @@
   to = "https://williammetcalfe.ca/:splat"
   status = 301
   force = true
+
+# The NuHome case study was removed in November 2026. Send old links and search results to the projects page.
+[[redirects]]
+  from = "/projects/nuhome"
+  to = "/projects"
+  status = 301
