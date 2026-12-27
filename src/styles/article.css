@@ -68,9 +68,14 @@
   --gap: 6px;
 }
 .cs-highlight .cs-text {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
   color: var(--text-50);
 }
 .cs-highlight .cs-text strong {
+  font-weight: 500; /* the heaviest DM Mono we ship */
   color: var(--white);
 }
 .cs-h2 {
