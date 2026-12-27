@@ -69,9 +69,10 @@
 }
 .cs-highlight .cs-text {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.6;
   letter-spacing: -0.02em;
+  text-transform: uppercase;
   color: var(--text-50);
 }
 .cs-highlight .cs-text strong {
