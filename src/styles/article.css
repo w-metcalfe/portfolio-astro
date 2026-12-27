@@ -160,7 +160,8 @@
 .cs-group > .cs-card--fill {
   height: 100%;
 }
-.cs-group > .cs-card--stretch {
+.cs-group > .cs-card--stretch,
+.cs-card--stretch > .feature-card__content {
   align-self: stretch;
 }
 .cs-image,
