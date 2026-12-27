@@ -8,6 +8,7 @@ import Link from './Link.astro';
 import Chips from './Chips.astro';
 import Eyebrow from './Eyebrow.astro';
 import Label from './Label.astro';
+import Highlight from './Highlight.astro';
 import Text from './Text.astro';
 import H1 from './H1.astro';
 import H2 from './H2.astro';
@@ -25,6 +26,7 @@ export const caseStudyComponents = {
   Chips,
   Eyebrow,
   Label,
+  Highlight,
   Text,
   H1,
   H2,

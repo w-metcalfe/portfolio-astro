@@ -1,0 +1,15 @@
+---
+// One highlight in a case-study header (role, key decision, result): a label, then a short text whose **bold** part stands out.
+// Shares a row on desktop and tablet, and takes the full width on mobile.
+import Label from './Label.astro';
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<div class="cs-group cs-align-start cs-grow cs-grow-mobile-off cs-highlight">
+  <Label>{label}</Label>
+  <slot />
+</div>

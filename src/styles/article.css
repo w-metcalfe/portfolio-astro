@@ -63,6 +63,22 @@
 .cs-text strong {
   font-weight: 700;
 }
+/* Header highlights: grey copy so the white bold part stands out (the grey is 5.3:1 on --bg, above WCAG AA) */
+.cs-highlight {
+  --gap: 6px;
+}
+.cs-highlight .cs-text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text-50);
+}
+.cs-highlight .cs-text strong {
+  font-weight: 500; /* the heaviest DM Mono we ship */
+  color: var(--white);
+}
 .cs-h2 {
   width: 100%;
   font-family: var(--font-inter);
@@ -144,7 +160,8 @@
 .cs-group > .cs-card--fill {
   height: 100%;
 }
-.cs-group > .cs-card--stretch {
+.cs-group > .cs-card--stretch,
+.cs-card--stretch > .feature-card__content {
   align-self: stretch;
 }
 .cs-image,
