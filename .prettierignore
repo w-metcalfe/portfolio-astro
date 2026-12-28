@@ -8,3 +8,5 @@ package-lock.json
 src/components/icons.ts
 src/styles/springs.css
 src/content/**/*.mdx
+.claude/skills/
+skills-lock.json
