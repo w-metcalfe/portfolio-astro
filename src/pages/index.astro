@@ -229,6 +229,8 @@ import { featuredBookmarks } from '../data/bookmarks';
     color: var(--text-60);
   }
   .hero__actions {
+    position: relative;
+    z-index: 2; /* above the meteors (z-index 1), so streaks pass behind the button */
     display: flex;
     align-items: center;
     gap: 18px;
