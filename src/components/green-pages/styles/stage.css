@@ -1,0 +1,257 @@
+/* The base every Green Pages animation sits on: fonts, tokens, the scaled
+   stage, its cursor, and the few moving parts more than one scene uses. */
+
+@font-face {
+  font-family: 'Figtree GP';
+  src: url('../fonts/figtree-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Source Serif GP';
+  src: url('../fonts/source-serif-4-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: block;
+}
+
+@property --gp-hl {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #dcedff;
+}
+
+/* The scene is laid out at its design size (--w by --h) and scaled to its
+   column. tan(atan2()) turns the two lengths into the plain number scale wants. */
+.gp {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: calc(var(--w) * 1px);
+  aspect-ratio: var(--w) / var(--h);
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.ss-stage {
+  --gutter: 32px;
+  --ss-font: 'Figtree GP', system-ui, sans-serif;
+  --gp-serif: 'Source Serif GP', Georgia, serif;
+  --ss-text-strong: #14201a;
+  --ss-text: #3d4a42;
+  --ss-text-faint: #55625a;
+  --ss-accent: #14201a;
+  --ss-canvas: #eef1ec;
+  --ss-chrome: #f6f8f5;
+  --ss-line: #dde2db;
+  --ss-ink-1: #f1f3ef;
+  --ss-ink-2: #e6eae4;
+  --ss-ink-3: #d9dfd7;
+  --gp-ok-bg: #ddf3e2;
+  --gp-ok: #0b5229;
+  --gp-warn-bg: #ffebcb;
+  --gp-warn: #6f3d00;
+  --gp-soft: #f1f3ef;
+  --gp-travel: cubic-bezier(0.45, 0, 0.1, 1);
+  --gp-arrive: cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--w) * 1px);
+  height: calc(var(--h) * 1px);
+  transform: scale(tan(atan2(100cqw, var(--w) * 1px)));
+  transform-origin: 0 0;
+  overflow: hidden;
+  /* Not drawn until it is near the screen, so its fonts and artwork wait too */
+  content-visibility: auto;
+  border-radius: 12px;
+  /* The logo's own green-black, so the white window sits on the brand and
+     the figure settles into the case study's dark page */
+  background: #17352a;
+  color: var(--ss-text-strong);
+  pointer-events: none;
+  user-select: none;
+
+  /* Everything a page passes down, set here so none of it reaches the scene */
+  font: 400 16px / normal var(--ss-font);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: normal;
+  word-spacing: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  text-align: start;
+  text-indent: 0;
+  text-transform: none;
+  white-space: normal;
+}
+
+/* And the page's own element rules (p, li, article p) rolled back inside it */
+.ss-stage *,
+.ss-stage *::before,
+.ss-stage *::after {
+  box-sizing: border-box;
+}
+:where(.ss-stage) :is(p, ul, li):not(html):not(body) {
+  all: revert;
+}
+:where(.ss-stage) :is(p, ul):not(html):not(body):not(head) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ss-stage :where(svg, img) {
+  max-width: none;
+}
+
+/* A still (reduced motion): settled, nothing caught mid-fade, no cursor */
+.ss-stage[data-still] *,
+.ss-stage[data-still] *::before,
+.ss-stage[data-still] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+.ss-stage[data-still] .ss-cursor {
+  display: none;
+}
+/* Off screen it resets at once and waits */
+.ss-stage[data-offscreen] *,
+.ss-stage[data-offscreen] *::before,
+.ss-stage[data-offscreen] *::after {
+  transition: none !important;
+  animation-play-state: paused !important;
+}
+/* Held by the reader: nothing keeps looping */
+.ss-stage[data-paused] *,
+.ss-stage[data-paused] *::before,
+.ss-stage[data-paused] *::after {
+  animation-play-state: paused !important;
+}
+/* Transitions off for one change (act.snap) */
+.ss-stage[data-instant] *,
+.ss-stage[data-instant] *::before,
+.ss-stage[data-instant] *::after {
+  transition: none !important;
+}
+
+/* ---------- cursor ---------- */
+.ss-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  will-change: transform;
+  transition: opacity 0.25s ease;
+}
+.ss-cursor[data-idle] {
+  opacity: 0;
+  transition-duration: 0.6s;
+}
+.ss-cursor__press {
+  transform-origin: 0 0;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ss-cursor[data-pressed] .ss-cursor__press {
+  transform: scale(0.9);
+  transition: transform 0.08s ease-out;
+}
+/* The arrow's tip is 7.5, 5.25 into its box: that point sits on the cursor's position */
+.ss-cursor svg {
+  display: block;
+  margin: -5.25px 0 0 -7.5px;
+  transform-origin: 7.5px 5.25px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+.ss-cursor[data-large] svg {
+  transform: scale(1.5);
+}
+
+/* ---------- icons and bars ---------- */
+.gp-icon {
+  flex: none;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gp-icon path {
+  transition: fill 0.15s ease-out;
+}
+.gp-icon[data-fill] path {
+  fill: currentColor;
+}
+.ss-bar {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ---------- text that rolls (scripts/roll.ts) ---------- */
+.ss-roll {
+  white-space: pre;
+}
+/* Only the changed part rolls; it fades past the line and eases to the new width */
+.ss-roll .ss-roll__mid {
+  box-sizing: content-box;
+  display: inline-grid;
+  /* Two pixels of room, taken back outside: Figtree is a hair wider than it measures */
+  padding: 0.45em 2px 0.45em 0;
+  margin: -0.45em -2px -0.45em 0;
+  mask-image: linear-gradient(transparent, #000 0.5em, #000 calc(100% - 0.5em), transparent);
+  vertical-align: bottom;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ss-roll__item {
+  grid-area: 1 / 1;
+  justify-self: start;
+  width: max-content;
+}
+.ss-roll__item[data-out] {
+  animation: ss-roll-out 0.42s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.ss-roll__char {
+  display: inline-block;
+  white-space: pre;
+  animation: ss-roll-in 0.42s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+/* Labels crossfade in place instead */
+.ss-roll[data-variant='fade'] .ss-roll__mid {
+  padding-block: 0;
+  margin-block: 0;
+  mask-image: none;
+  clip-path: inset(0);
+  transition-duration: 0.4s;
+}
+.ss-roll[data-variant='fade'] .ss-roll__item[data-out] {
+  animation-name: ss-fade-out;
+  animation-duration: 0.16s;
+}
+.ss-roll[data-variant='fade'] .ss-roll__char {
+  animation-name: ss-fade-in;
+  animation-duration: 0.35s;
+  animation-delay: 0.12s;
+}
+@keyframes ss-roll-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+@keyframes ss-roll-out {
+  to {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+@keyframes ss-fade-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+    transform: translateY(3px);
+  }
+}
+@keyframes ss-fade-out {
+  to {
+    opacity: 0;
+    filter: blur(2px);
+    transform: translateY(-3px);
+  }
+}

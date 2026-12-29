@@ -1,0 +1,182 @@
+---
+// Reflection: a passage opens the three papers behind it; each one is weighed
+// in turn; two agree and one adds a caution, said in a sentence; one click puts
+// the citation in the draft. 12 seconds.
+import burns from './art/paper-burns.svg';
+import calendar from './art/paper-calendar.svg';
+import grasslands from './art/paper-grasslands.svg';
+import Bar from './parts/Bar.astro';
+import Icon from './parts/Icon.astro';
+import Logo from './parts/Logo.astro';
+import Roll from './parts/Roll.astro';
+import Sheet from './parts/Sheet.astro';
+import Stage from './parts/Stage.astro';
+import './styles/parts.css';
+import './styles/agree.css';
+
+const SUMMARY = 'Early spring burns helped warm-season grasses. Parrot and Appleseed suggest finishing by the end of March, before nesting.';
+const PAPERS = [
+  { cover: burns, title: 'The Effect of Controlled Burns', by: 'Appleseed and Schmidt, 2017', agrees: true },
+  { cover: grasslands, title: 'Grasslands Conservation', by: 'Appleseed et al., 2017', agrees: true },
+  { cover: calendar, title: 'Fire and Nesting on a Shared Calendar', by: 'Parrot and Appleseed, 2021', agrees: false },
+];
+---
+
+<Stage
+  tag="gp-agree"
+  label="Animation: Green Pages compares three papers, shows that two agree and one adds a caution, and adds a citation to the draft."
+  width={704}
+  height={484}
+  cursor={{ x: 480, y: 392 }}
+>
+  <div class="gp-win">
+    <div class="gp-win__bar">
+      <span class="gp-win__lights">
+        <i style="background: #ff5f57"></i>
+        <i style="background: #febc2e"></i>
+        <i style="background: #28c840"></i>
+      </span>
+      <span class="gp-win__nav">
+        <svg class="gp-icon" width="10" height="10" viewBox="0 0 10 10" stroke-width="1.4">
+          <path d="M6.5 1.5 3 5l3.5 3.5"></path>
+        </svg>
+        <svg class="gp-icon" width="10" height="10" viewBox="0 0 10 10" stroke-width="1.4">
+          <path d="M3.5 1.5 7 5 3.5 8.5"></path>
+        </svg>
+      </span>
+      <span class="gp-win__url">notes.cedarridge.org/draft/restoration-plan</span>
+      <span class="gp-ext">
+        <Logo size={19} />
+        <span class="gp-ext__n" data-show>
+          3
+        </span>
+      </span>
+    </div>
+    <div class="gp-win__body">
+      <div class="gp-track">
+        <Sheet page={0} />
+        <Sheet page={1} />
+      </div>
+    </div>
+  </div>
+
+  <div class="gp-panel">
+    <div class="gp-head">
+      <Logo size={22} />
+      <span>From your draft</span>
+      <span class="gp-head__x" data-target="close">
+        <Icon name="x" size={18} weight={2} />
+      </span>
+    </div>
+    <div class="gpa">
+      <div class="gpa-sum">
+        <div class="gpa-sum__t">
+          <Roll text="Comparing 3 papers" variant="fade" />
+        </div>
+        <div class="gpa-sum__p">
+          {/* prettier-ignore */}
+          <span>{SUMMARY.split(' ').map((word, i) => <>{i > 0 && ' '}<span class="gpa-word">{word}</span></>)}</span>
+          <div class="gpa-wait">
+            {[246, 252, 170].map((w) => (
+              <Bar w={w} h={7} r={3.5} tone={3} />
+            ))}
+          </div>
+        </div>
+      </div>
+      {PAPERS.map(({ cover, title, by, agrees }) => (
+        <div class="gpa-row">
+          <img src={cover.src} alt="" />
+          <div>
+            <div class="gpa-row__t">{title}</div>
+            <div class="gp-sub">{by}</div>
+          </div>
+          <span class="gpa-mark" data-ok={String(agrees)}>
+            <i>
+              <Icon name={agrees ? 'check' : 'alert'} size={14} weight={agrees ? 2.6 : 2.2} />
+            </i>
+          </span>
+        </div>
+      ))}
+      <div class="gp-btn" data-target="cite-btn">
+        <Icon name="quote" size={18} />
+        <span class="gp-btn__label">
+          <Roll text="Cite in draft" variant="fade" />
+        </span>
+      </div>
+    </div>
+  </div>
+</Stage>
+
+<script>
+  import { ICONS } from './scripts/icons';
+  import { roll } from './scripts/roll';
+  import { defineScene, flag } from './scripts/stage';
+
+  /** weighed: papers compared so far. words: how much of the summary is written. next: scrolled on to the fresh page. */
+  type State = { open: boolean; weighed: number; words: number; cited: boolean; next: boolean };
+  /** Words in SUMMARY, above */
+  const WORDS = 18;
+  const initial: State = { open: false, weighed: 0, words: 0, cited: false, next: false };
+
+  defineScene<State>('gp-agree', {
+    initial,
+    poster: { open: true, weighed: 3, words: WORDS, cited: true, next: false },
+    bind(stage) {
+      const get = (selector: string) => stage.querySelector<HTMLElement>(selector);
+      const [panel, passage, count, track] = [get('.gp-panel'), get('[data-target="mark-burns"]'), get('.gp-ext__n'), get('.gp-track')];
+      const [dot, cite] = [get('.gp-dot'), get('.gp-cite')];
+      const [title, wait] = [get('.gpa-sum__t .ss-roll'), get('.gpa-wait')];
+      const words = stage.querySelectorAll('.gpa-word');
+      const marks = stage.querySelectorAll('.gpa-mark');
+      const [buttonIcon, button] = [get('.gp-btn path'), get('.gp-btn .ss-roll')];
+      let closed = 0;
+
+      return (s, before) => {
+        if (s.open !== before.open) {
+          // Once it has faded out, the surface takes its opening size again, out of sight
+          clearTimeout(closed);
+          flag(panel, 'closing', !s.open);
+          if (!s.open) closed = window.setTimeout(() => flag(panel, 'closing', false), 320);
+        }
+        flag(panel, 'on', s.open);
+        flag(passage, 'active', s.open);
+        flag(count, 'show', !s.next);
+        flag(track, 'next', s.next);
+        flag(dot, 'off', s.cited);
+        flag(cite, 'on', s.cited);
+        roll(title, s.weighed < 3 ? 'Comparing 3 papers' : '2 papers agree, 1 adds a caution');
+        flag(wait, 'off', s.weighed >= 3);
+        words.forEach((el, i) => flag(el, 'on', i < s.words));
+        marks.forEach((el, i) => flag(el, 'on', i < s.weighed));
+        buttonIcon?.setAttribute('d', s.cited ? ICONS.check : ICONS.quote);
+        roll(button, s.cited ? 'Added to draft' : 'Cite in draft');
+      };
+    },
+    async script(a) {
+      await a.wait(500);
+      await a.click({ at: 'mark-burns', x: 0.3, y: 0.97 });
+      await a.set({ open: true });
+      await a.wait(900);
+
+      for (let i = 1; i <= 3; i++) {
+        await a.set({ weighed: i });
+        await a.wait(430);
+      }
+      for (let i = 1; i <= WORDS; i++) {
+        await a.set({ words: i });
+        await a.wait(38);
+      }
+      await a.wait(1700);
+
+      await a.click({ at: 'cite-btn', x: 0.7, y: 0.55 });
+      await a.set({ cited: true });
+      await a.wait(2400);
+      await a.click('close');
+      await a.set({ open: false });
+      await a.move({ x: 480, y: 392 });
+      await a.set({ next: true });
+      await a.wait(1050);
+      await a.snap(initial);
+    },
+  });
+</script>

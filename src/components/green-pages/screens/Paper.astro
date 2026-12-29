@@ -1,0 +1,64 @@
+---
+import barbara from '../art/barbara.svg';
+import johnny from '../art/johnny.svg';
+import burns from '../art/paper-burns.svg';
+import Icon from '../parts/Icon.astro';
+import Person from '../parts/Person.astro';
+---
+
+<div class="gx-pad gx-paper">
+  <div class="gx-ptop">
+    <img class="gx-cover" src={burns.src} alt="" width="84" height="112" style="box-shadow: 0 6px 16px rgba(20, 32, 26, 0.16)" />
+    <div class="gx-grow" style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px">
+      <div class="gx-h1 gx-ptitle">The Effect of Controlled Burns</div>
+      <p class="gx-cap">Prairie Ecology, 2017, Vol. 206</p>
+      <span class="gx-pill" data-target="article-pill">
+        <Icon name="shield" size={15} weight={2.2} />
+        Verified article
+        <Icon name="chev" size={13} weight={2.4} />
+      </span>
+    </div>
+  </div>
+  <div class="gx-pair">
+    <div class="gx-btn" data-target="cite-btn">
+      <span class="ss-states">
+        <span class="ss-states__item" data-state="cite" data-on>
+          <Icon name="quote" />
+          Cite in draft
+        </span>
+        <span class="ss-states__item" data-state="cited">
+          <Icon name="check" />
+          Cited
+        </span>
+      </span>
+    </div>
+    <div class="gx-btn" data-sec>
+      Open paper
+    </div>
+  </div>
+  <div class="gx-box">
+    <div class="gx-h2">Why it matched</div>
+    <p class="gx-14 gx-dim" style="margin-top: 4px">
+      It tests early spring burns on former pasture, close to the plan in your draft.
+    </p>
+  </div>
+  <div>
+    <div class="gx-h2" style="margin-bottom: 8px">
+      Main findings
+    </div>
+    <ul class="gx-dots">
+      <li>Warm-season grasses gained ground in burned units within two seasons.</li>
+      <li>One rest year was too short. Two rest years held the gains.</li>
+      <li>Thatch depth before the burn was the best predictor of recovery.</li>
+    </ul>
+  </div>
+  <div>
+    <div class="gx-h2" style="margin-bottom: 8px">
+      Authors
+    </div>
+    <div class="gx-rows">
+      <Person avatar={johnny} name="Johnny Appleseed" role="Virginia Tech" score="97%" target="author-johnny" />
+      <Person avatar={barbara} name="Barbara Schmidt" role="Kansas Prairie Trust" score="94%" />
+    </div>
+  </div>
+</div>

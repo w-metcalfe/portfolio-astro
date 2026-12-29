@@ -1,0 +1,41 @@
+---
+import prairie from '../art/cover-prairie.svg';
+import Icon from '../parts/Icon.astro';
+---
+
+<div class="gx-art-top">
+  <img src={prairie.src} alt="" />
+  <div class="gx-ib" data-float style="right: 12px">
+    <Icon name="x" />
+  </div>
+</div>
+<div class="gx-hello">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div class="gx-h1" data-big>
+      See who has already done the work
+    </div>
+    <p class="gx-dim">Green Pages reads along as you write and marks the passages that connect to other conservation research.</p>
+  </div>
+  <ul class="gx-points">
+    <li>
+      <Icon name="page" />
+      <span>Find papers and projects you did not know to look for</span>
+    </li>
+    <li>
+      <Icon name="shield" />
+      <span>Check that an author and their email are real</span>
+    </li>
+    <li>
+      <Icon name="mail" />
+      <span>Write to them without leaving the page</span>
+    </li>
+  </ul>
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+    <div class="gx-btn" data-target="start">
+      Get started
+    </div>
+    <p class="gx-cap" style="text-align: center">
+      No account needed
+    </p>
+  </div>
+</div>

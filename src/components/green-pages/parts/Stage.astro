@@ -1,0 +1,37 @@
+---
+// The frame around a scene. `tag` is the custom element the scene's script
+// defines (scripts/stage.ts): one per scene, so several can share a page.
+import '../styles/stage.css';
+import '../styles/small.css';
+
+interface Props {
+  tag: `gp-${string}`;
+  /** Read out in place of the animation */
+  label: string;
+  /** The scene's design size. It scales down to fit its column, never up. */
+  width: number;
+  height: number;
+  /** Where the cursor rests at the start of each loop */
+  cursor: { x: number; y: number };
+  largeCursor?: boolean;
+  class?: string;
+}
+const { tag, label, width, height, cursor, largeCursor, class: className } = Astro.props;
+const Tag = tag as 'div'; // typed as a plain element, as TypeScript doesn't know the custom ones
+---
+
+<Tag class:list={['gp', className]} role="img" aria-label={label} style={`--w: ${width}; --h: ${height}`}>
+  <div class="ss-stage" data-offscreen data-nosnippet>
+    <slot />
+    <div class="ss-cursor" data-large={largeCursor} data-x={cursor.x} data-y={cursor.y} style={`transform: translate(${cursor.x}px, ${cursor.y}px)`}>
+      <div class="ss-cursor__press">
+        <svg height="24" width="24" viewBox="0 0 32 32" fill="none">
+          <g transform="translate(10 7)">
+            <path d="m6.148 18.473 1.863-1.003 1.615-.839-2.568-4.816h4.332l-11.379-11.408v16.015l3.316-3.221z" fill="#fff"></path>
+            <path d="m6.431 17 1.765-.941-2.775-5.202h3.604l-8.025-8.043v11.188l2.53-2.442z" fill="#000"></path>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</Tag>

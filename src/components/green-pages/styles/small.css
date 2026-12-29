@@ -1,0 +1,80 @@
+/* Phones. Scaled down whole, the text in a scene is about 6px, so each one is
+   reframed instead: the product scenes zoom in on the part in use, and verify
+   and agree stack. */
+@media (max-width: 599.98px) {
+  /* ---------- product scenes: a 432 x 681 view that pans from the draft to the panel ---------- */
+  .gp.gx {
+    --w: 432 !important;
+    --h: 681 !important;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  .gx .ss-stage {
+    --view-x: -416px;
+    width: 880px;
+    height: 800px;
+    border-radius: 0;
+    transform: scale(tan(atan2(100cqw, 432px))) translate(var(--view-x), -111px);
+    transition: transform 0.6s var(--gp-travel);
+  }
+  .gx:has([data-view='home'][data-on]) .ss-stage {
+    --view-x: -32px;
+  }
+  .gx .ss-stage:is([data-still], [data-offscreen], [data-instant]) {
+    transition: none;
+  }
+
+  /* ---------- verify: the figure over the card ---------- */
+  .gp:has(.gpv-card) {
+    --w: 436 !important;
+    --h: 660 !important;
+  }
+  .gp .gpv-side {
+    top: 24px;
+    left: 24px;
+    right: 24px;
+    bottom: auto;
+    width: auto;
+    gap: 12px;
+  }
+  .gp .gpv-seg__option {
+    font-size: 15px;
+  }
+  .gp .gpv-cap {
+    width: auto;
+    margin-top: 0;
+    font-size: 17px;
+  }
+  .gp .gpv-card {
+    top: 214px;
+    left: 24px;
+    right: 24px;
+    width: auto;
+  }
+
+  /* ---------- agree: the panel below the passage ---------- */
+  .gp:has(.gp-panel) {
+    --w: 440 !important;
+    --h: 702 !important;
+  }
+  .gp .gp-win {
+    width: 376px;
+    height: 760px;
+  }
+  .gp .gp-aside {
+    display: none;
+  }
+  .gp .gp-sheet {
+    height: 680px;
+  }
+  .gp .gp-sheet[data-page='1'] {
+    top: 708px;
+  }
+  .gp .gp-track[data-next] {
+    transform: translateY(-694px);
+  }
+  .gp .gp-panel {
+    top: 296px;
+    right: 63px;
+  }
+}

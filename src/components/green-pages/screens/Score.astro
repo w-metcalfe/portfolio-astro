@@ -1,0 +1,67 @@
+---
+import johnny from '../art/johnny.svg';
+import Icon from '../parts/Icon.astro';
+
+const COUNTS = [
+  ['Email found in 22 places', 'The same address appears each time'],
+  ['Works at Virginia Tech', 'Listed in the public staff directory'],
+  ['5 endorsements', '3 from your own contacts'],
+  ['3 verified papers', 'Peer reviewed and matched to this author'],
+];
+const SOURCES = [
+  ['linkedin.com/in/appleseed', 'Nov 23, 2026'],
+  ['virginiatech.org/staff/appleseed', 'Oct 9, 2026'],
+  ['researchgate.net/appleseed', 'Sep 15, 2026'],
+];
+---
+
+<div class="gx-pad" style="display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <img class="gx-av" src={johnny.src} alt="" width="52" height="52" />
+    <div class="gx-h1 gx-grow">How we checked Johnny</div>
+  </div>
+  <div class="gx-box" data-ok>
+    <div style="display: flex; align-items: baseline; gap: 8px">
+      <span class="gx-pct">97%</span>
+      <span class="gx-b6">verified</span>
+    </div>
+    <div class="gx-meter">
+      <i></i>
+      <b></b>
+    </div>
+    <p class="gx-14">Authors are verified at 80% or higher.</p>
+  </div>
+  <div>
+    <div class="gx-h2" style="margin-bottom: 4px">
+      What counts
+    </div>
+    {COUNTS.map(([title, detail]) => (
+      <div style="display: flex; gap: 12px; padding: 10px 0">
+        <span class="gx-disc">
+          <Icon name="check" size={16} weight={2.4} />
+        </span>
+        <div class="gx-grow">
+          <div class="gx-b6 gx-14">{title}</div>
+          <div class="gx-cap">{detail}</div>
+        </div>
+      </div>
+    ))}
+  </div>
+  <div>
+    <div class="gx-h2" style="margin-bottom: 4px">
+      Where we found this email
+    </div>
+    {SOURCES.map(([url, date]) => (
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 44px">
+        <div class="gx-grow">
+          <div class="gx-one gx-14">{url}</div>
+          <div class="gx-cap">Last seen {date}</div>
+        </div>
+        <span class="gx-link">View</span>
+      </div>
+    ))}
+    <span class="gx-link" style="margin-top: 8px">
+      Show more of the 22 places
+    </span>
+  </div>
+</div>

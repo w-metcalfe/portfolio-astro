@@ -1,0 +1,17 @@
+---
+// Text that rolls when scripts/roll.ts changes it. `fade` crossfades in place, for labels.
+// Its spaces are drawn as they are, so the markup stays on one line.
+interface Props {
+  text: string;
+  variant?: 'roll' | 'fade';
+}
+const { text, variant = 'roll' } = Astro.props;
+---
+
+<span class="ss-roll" data-variant={variant}>
+  <span class="ss-roll__mid">
+    <span class="ss-roll__item" data-live>
+      {text}
+    </span>
+  </span>
+</span>

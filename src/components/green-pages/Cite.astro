@@ -1,0 +1,64 @@
+---
+// 5. Citing: one click in the paper puts the reference in the draft, at the
+// end of the sentence it supports. Reloading the page is the reset. 10 seconds.
+import Browser from './parts/Browser.astro';
+import ExtensionStage from './parts/ExtensionStage.astro';
+import Panel from './parts/Panel.astro';
+---
+
+<ExtensionStage tag="gp-cite" label="Animation: one click on a paper adds its citation to the end of the matching sentence in the draft.">
+  <Browser />
+  <Panel view="passage" views={['passage', 'paper']} toast="Citation added to your draft" />
+</ExtensionStage>
+
+<script>
+  import { bindBrowser, bindPanel, CITATION, HOME, type View } from './scripts/extension';
+  import { defineScene } from './scripts/stage';
+
+  type State = { open: boolean; view: View; cited: boolean; cite: number; fresh: boolean; toast: boolean; blank: boolean };
+  const initial: State = { open: true, view: 'passage', cited: false, cite: 0, fresh: false, toast: false, blank: false };
+
+  defineScene<State>('gp-cite', {
+    initial,
+    poster: { ...initial, view: 'paper', cited: true, cite: CITATION.length, toast: true },
+    bind(stage) {
+      const browser = bindBrowser(stage);
+      const panel = bindPanel(stage);
+      return (s) => {
+        browser({ active: s.open, cite: s.cite, fresh: s.fresh, blank: s.blank });
+        panel(s);
+      };
+    },
+    async script(a) {
+      await a.wait(900);
+      await a.click({ at: 'work-burns', x: 0.78, y: 0.82 });
+      await a.set({ view: 'paper' });
+      await a.wait(1500);
+      await a.click({ at: 'cite-btn', x: 0.86, y: 0.72 });
+      await a.set({ cited: true, fresh: true });
+      await a.wait(160);
+      for (let i = 1; i <= CITATION.length; i++) {
+        await a.set({ cite: i });
+        await a.wait(14);
+      }
+      await a.set({ toast: true });
+      await a.wait(900);
+      await a.set({ fresh: false });
+      await a.wait(2400);
+
+      await a.click('reload');
+      await a.set({ open: false, blank: true, toast: false });
+      await a.wait(300);
+      await a.set({ ...initial, open: false, blank: true });
+      await Promise.all([
+        a.move(HOME),
+        (async () => {
+          await a.wait(400);
+          await a.set({ blank: false });
+          await a.wait(200);
+          await a.set({ open: true });
+        })(),
+      ]);
+    },
+  });
+</script>

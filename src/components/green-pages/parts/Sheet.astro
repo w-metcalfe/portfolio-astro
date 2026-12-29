@@ -1,0 +1,43 @@
+---
+// One page of the draft in Agree. The second page is the first at its opening
+// state: scrolling on to it is the loop's reset.
+import prairie from '../art/cover-prairie.svg';
+import Bar from './Bar.astro';
+
+interface Props {
+  page: 0 | 1;
+}
+const { page } = Astro.props;
+const target = (name: string) => (page === 0 ? name : undefined);
+---
+
+<div class="gp-sheet" data-page={page}>
+  <div class="gp-words">
+    <div class="gp-title">Restoring tallgrass prairie at Cedar Ridge</div>
+    <div class="gp-sec">
+      <div class="gp-sec__h">Fire</div>
+      {/* prettier-ignore */}
+      <div class="gp-sec__p"><span class="gp-mark" data-lit data-target={target('mark-burns')}>Controlled burns in early spring should clear thatch and give warm-season grasses room to recover</span><span class="gp-dot">.</span><span class="gp-cite">{' (Appleseed and Schmidt, 2017).'}</span></div>
+    </div>
+    <div class="gp-sec">
+      <div class="gp-sec__h">Birds</div>
+      {/* prettier-ignore */}
+      <div class="gp-sec__p"><span class="gp-mark" data-lit>Ground-nesting birds are our main measure of success</span>.</div>
+    </div>
+    <div class="gp-sec">
+      <div class="gp-sec__h">Open questions</div>
+      {/* prettier-ignore */}
+      <div class="gp-sec__p">We have not yet found a site this size that <span class="gp-mark" data-lit>runs burning and bird monitoring on one shared schedule</span>.</div>
+    </div>
+  </div>
+  <div class="gp-aside">
+    <img class="gp-aside__img" src={prairie.src} alt="" />
+    {[244, 226, 238, 180].map((w) => (
+      <Bar w={w} h={7} tone={2} />
+    ))}
+    <span style="height: 5px"></span>
+    {[232, 244, 210, 156].map((w) => (
+      <Bar w={w} h={7} tone={2} />
+    ))}
+  </div>
+</div>

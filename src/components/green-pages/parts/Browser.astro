@@ -1,0 +1,137 @@
+---
+// The prototype's browser with the draft open in it
+import Logo from './Logo.astro';
+
+interface Props {
+  /** The draft's matching passages are marked */
+  lit?: boolean;
+  /** The burns passage is the one open in the panel */
+  active?: boolean;
+  /** How far down the draft is scrolled, in px. 422 shows its Fire section. */
+  y?: number;
+}
+const { lit = true, active = true, y = 422 } = Astro.props;
+
+// The five marked passages, by the order they light up in
+const mark = (order: number) => ({ class: 'gx-hl', style: `--late: ${order * 110}ms`, 'data-lit': lit ? '' : undefined });
+const TABS = ['Cedar Ridge restoration plan', 'Grasslands Conservation', 'Inbox'];
+
+const RELOAD =
+  'M1.5 6.25C1.5 3.63 3.63 1.5 6.25 1.5C7.82 1.5 9.21 2.26 10.07 3.43L8.25 5.25L13.25 5.25L13.25 0.25L11.14 2.36C10 0.92 8.23 0 6.25 0C2.8 0 0 2.8 0 6.25C0 9.7 2.8 12.5 6.25 12.5C8.68 12.5 10.78 11.11 11.82 9.09C12.01 8.72 11.86 8.27 11.49 8.08C11.12 7.89 10.67 8.04 10.48 8.41C9.7 9.95 8.09 11 6.25 11C3.63 11 1.5 8.87 1.5 6.25Z';
+const LOCK =
+  'M4 0C2.62 0 1.5 1.12 1.5 2.5L1.5 3.5L1 3.5C0.45 3.5 0 3.95 0 4.5L0 9.5C0 10.05 0.45 10.5 1 10.5L7 10.5C7.55 10.5 8 10.05 8 9.5L8 4.5C8 3.95 7.55 3.5 7 3.5L6.5 3.5L6.5 2.5C6.5 1.12 5.38 0 4 0ZM5.5 3.5L5.5 2.5C5.5 1.67 4.83 1 4 1C3.17 1 2.5 1.67 2.5 2.5L2.5 3.5L5.5 3.5Z';
+const SHARE =
+  'M6.07 0.18C5.82 -0.06 5.43 -0.06 5.18 0.18L3.18 2.18C2.94 2.43 2.94 2.82 3.18 3.07C3.43 3.31 3.82 3.31 4.07 3.07L5 2.13L5 8.62C5 8.97 5.28 9.25 5.62 9.25C5.97 9.25 6.25 8.97 6.25 8.62L6.25 2.13L7.18 3.07C7.43 3.31 7.82 3.31 8.07 3.07C8.31 2.82 8.31 2.43 8.07 2.18L6.07 0.18ZM1.25 6.12C1.25 5.64 1.64 5.25 2.12 5.25L3.12 5.25C3.47 5.25 3.75 4.97 3.75 4.62C3.75 4.28 3.47 4 3.12 4L2.12 4C0.95 4 0 4.95 0 6.12L0 12.12C0 13.3 0.95 14.25 2.12 14.25L9.12 14.25C10.3 14.25 11.25 13.3 11.25 12.12L11.25 6.12C11.25 4.95 10.3 4 9.12 4L8.12 4C7.78 4 7.5 4.28 7.5 4.62C7.5 4.97 7.78 5.25 8.12 5.25L9.12 5.25C9.61 5.25 10 5.64 10 6.12L10 12.12C10 12.61 9.61 13 9.12 13L2.12 13C1.64 13 1.25 12.61 1.25 12.12L1.25 6.12Z';
+const STAR =
+  'M6.14 0.45C6.33 -0.15 7.18 -0.15 7.37 0.45L8.67 4.44L12.86 4.44C13.49 4.44 13.75 5.24 13.24 5.61L9.85 8.08L11.15 12.06C11.34 12.66 10.66 13.16 10.15 12.79L6.76 10.32L3.37 12.79C2.86 13.16 2.17 12.66 2.36 12.06L3.66 8.08L0.27 5.61C-0.24 5.24 0.02 4.44 0.65 4.44L4.84 4.44L6.14 0.45ZM6.76 2.59L5.9 5.24C5.81 5.5 5.56 5.69 5.28 5.69L2.5 5.69L4.75 7.32C4.98 7.49 5.07 7.78 4.98 8.05L4.12 10.69L6.37 9.06C6.6 8.89 6.91 8.89 7.14 9.06L9.39 10.69L8.53 8.05C8.44 7.78 8.54 7.49 8.76 7.32L11.01 5.69L8.23 5.69C7.95 5.69 7.7 5.5 7.62 5.24L6.76 2.59Z';
+const PUZZLE =
+  'M7.5 2.5L10 2.5C11.1 2.5 12 3.4 12 4.5L12 7L13.5 7C14.33 7 15 7.67 15 8.5C15 9.33 14.33 10 13.5 10L12 10L12 12.5C12 13.6 11.1 14.5 10 14.5L7.5 14.5L7.5 13C7.5 12.17 6.83 11.5 6 11.5C5.17 11.5 4.5 12.17 4.5 13L4.5 14.5L2 14.5C0.9 14.5 0 13.6 0 12.5L0 10L1.5 10C2.33 10 3 9.33 3 8.5C3 7.67 2.33 7 1.5 7L0 7L0 4.5C0 3.4 0.9 2.5 2 2.5L4.5 2.5L4.5 1.5C4.5 0.67 5.17 0 6 0C6.83 0 7.5 0.67 7.5 1.5L7.5 2.5Z';
+const SIDE = 'M14 0L0 0L0 14L14 14L14 0ZM9 2L2 2L2 12L9 12L9 2Z';
+const DOTS =
+  'M3 1.5C3 2.33 2.33 3 1.5 3C0.67 3 0 2.33 0 1.5C0 0.67 0.67 0 1.5 0C2.33 0 3 0.67 3 1.5ZM3 6.75C3 7.58 2.33 8.25 1.5 8.25C0.67 8.25 0 7.58 0 6.75C0 5.92 0.67 5.25 1.5 5.25C2.33 5.25 3 5.92 3 6.75ZM1.5 13.5C2.33 13.5 3 12.83 3 12C3 11.17 2.33 10.5 1.5 10.5C0.67 10.5 0 11.17 0 12C0 12.83 0.67 13.5 1.5 13.5Z';
+---
+
+<div class="gx-win">
+  <div class="gx-tabs">
+    <div class="gx-lights">
+      <i style="background: #ec6b5e"></i>
+      <i style="background: #f4bf4f"></i>
+      <i style="background: #61c453"></i>
+    </div>
+    {TABS.map((title, i) => (
+      <div class="gx-tab" data-cur={i === 0 ? '' : undefined}>
+        <div>
+          <span>{title}</span>
+          <svg class="gx-line" width="6" height="6" viewBox="0 0 6 6">
+            <path d="M0 0l6 6M6 0L0 6" />
+          </svg>
+        </div>
+      </div>
+    ))}
+    <span style="display: flex; padding: 0 18px 12px 11px">
+      <svg class="gx-line" width="10" height="10" viewBox="0 0 10 10">
+        <path d="M5 0v10M0 5h10"></path>
+      </svg>
+    </span>
+  </div>
+
+  <div class="gx-bar">
+    <span class="gx-bar__nav">
+      <svg class="gx-line" width="12" height="12" viewBox="0 0 12 12">
+        <path d="M12 6H0M6 0L0 6l6 6"></path>
+      </svg>
+      <svg class="gx-line" width="12" height="12" viewBox="0 0 12 12">
+        <path d="M0 6h12M6 0l6 6-6 6"></path>
+      </svg>
+      <span class="gx-reload" data-target="reload">
+        <svg width="13.25" height="12.5" viewBox="0 0 13.25 12.5">
+          <path d={RELOAD}></path>
+        </svg>
+      </span>
+    </span>
+    <div class="gx-url">
+      <svg width="8" height="10.5" viewBox="0 0 8 10.5">
+        <path d={LOCK}></path>
+      </svg>
+      <span>notes.cedarridge.org/draft/restoration-plan</span>
+      <span class="gx-url__end">
+        <svg width="11.25" height="14.25" viewBox="0 0 11.25 14.25">
+          <path d={SHARE}></path>
+        </svg>
+        <svg width="13.5" height="12.9" viewBox="0 0 13.5 12.9">
+          <path d={STAR}></path>
+        </svg>
+      </span>
+    </div>
+    <div class="gx-ext">
+      <Logo size={20} />
+      <span class="gx-ext__n" data-on={lit ? '' : undefined}>
+        5
+      </span>
+    </div>
+    <span class="gx-bar__end">
+      <svg width="15" height="14.5" viewBox="0 0 15 14.5">
+        <path d={PUZZLE}></path>
+      </svg>
+      <span style="margin: 0 22px 0 17px">
+        <svg width="14" height="14" viewBox="0 0 14 14">
+          <path d={SIDE}></path>
+        </svg>
+      </span>
+      <svg width="3" height="13.5" viewBox="0 0 3 13.5">
+        <path d={DOTS}></path>
+      </svg>
+    </span>
+  </div>
+
+  <div class="gx-page">
+    <div class="gx-doc">
+      <div class="gx-doc__t">Cedar Ridge restoration plan</div>
+      <div class="gx-doc__s">Draft, saved just now</div>
+    </div>
+    <div class="gx-work">
+      <div class="gx-art" style={`--y: ${y}`}>
+        <div class="gx-art__h1">Restoring tallgrass prairie at Cedar Ridge</div>
+        <p class="gx-art__by">Maya Chen, land manager. Draft for the 2027 field season.</p>
+        {/* Each paragraph stays on one line: a break beside a passage would add a space to it */}
+        {/* prettier-ignore */}
+        <p>Cedar Ridge holds 140 hectares of former prairie, most of it grazed until 2009. <span {...mark(0)}>Woody cover has crept in from the eastern edge ever since</span>, and native grasses now hold less than a third of the site.</p>
+        <div class="gx-art__h2">Fire</div>
+        {/* prettier-ignore */}
+        <p>We plan to bring fire back on a three-year rotation. <span {...mark(1)} data-target="mark-burns" data-active={active ? '' : undefined}>Controlled burns in early spring should clear thatch and give warm-season grasses room to recover</span><span class="gx-cite" hidden></span>. Each unit will be burned once, then rested for two full seasons.</p>
+        <div class="gx-art__rest">
+          <div class="gx-art__h2">Birds</div>
+          {/* prettier-ignore */}
+          <p><span {...mark(2)}>Ground-nesting birds are our main measure of success</span>. We will run point counts at 24 stations between May and July and compare the results with the 2019 baseline.</p>
+          <div class="gx-art__h2">Seed</div>
+          {/* prettier-ignore */}
+          <p>Reseeding follows the first burn. <span {...mark(3)}>A local seed mix costs more but should hold up better in dry years</span>, so the budget assumes seed collected within 150 kilometres.</p>
+          <div class="gx-art__h2">Open questions</div>
+          {/* prettier-ignore */}
+          <p>We have not yet found a site this size that <span {...mark(4)}>runs burning and bird monitoring on one shared schedule</span>. If one exists, we would like to learn from it before the first burn.</p>
+        </div>
+      </div>
+    </div>
+    <div class="gx-blank"></div>
+  </div>
+</div>

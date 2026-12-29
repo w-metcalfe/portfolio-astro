@@ -1,0 +1,369 @@
+/* Verify: what testing found on the left, the design that caused it on the right. */
+
+.gpv-side {
+  position: absolute;
+  top: 32px;
+  left: 32px;
+  bottom: 32px;
+  width: 236px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gpv-seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.gpv-seg__thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 2);
+  border-radius: 8px;
+  background: #fff;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gpv-seg[data-final] .gpv-seg__thumb {
+  transform: translateX(100%);
+}
+.gpv-seg__option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 30px;
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
+  transition: color 0.2s ease;
+}
+.gpv-seg__option[data-on] {
+  color: #14201a;
+}
+
+.gpv-num {
+  margin-left: -4px;
+  font-size: 84px;
+  font-weight: 700;
+  line-height: 90px;
+  color: #fff;
+  transition: color 0.7s ease;
+}
+.gpv-num[data-final] {
+  color: #2be08e;
+}
+.gpv-cap {
+  width: 210px;
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 22px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.gpv-card {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  width: 372px;
+  height: 520px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.gpv-cover {
+  display: block;
+  width: 100%;
+  height: 108px;
+  object-fit: cover;
+}
+.gpv-ava {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 16px;
+  box-shadow: 0 0 0 4px #fff;
+}
+.gpv-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  margin: 11px 14px 0;
+}
+.gpv-name__n {
+  flex: none;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 26px;
+  letter-spacing: -0.012em;
+}
+.gpv-role {
+  margin: 1px 14px 15px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ss-text);
+}
+/* The space opens, then the message glides into it whole */
+.gpv-drop {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.42s cubic-bezier(0.4, 0, 0.2, 1) 0.05s,
+    opacity 0.42s cubic-bezier(0, 0.8, 0.5, 1);
+}
+.gpv-drop[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.5s cubic-bezier(0.45, 0, 0.2, 1),
+    opacity 0.3s ease 0.24s;
+}
+.gpv-drop > div {
+  min-height: 0;
+}
+.gpv-boxwrap {
+  will-change: transform;
+  transform: translateY(-10px);
+  transition: transform 0.3s ease;
+}
+.gpv-drop[data-open] .gpv-boxwrap {
+  transform: none;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+.gpv-boxwrap {
+  padding: 0 14px 13px;
+}
+.gpv-profile .gp-box__t {
+  font-size: 14.5px;
+}
+.gpv-profile .gp-box__p {
+  font-size: 14px;
+  line-height: 20px;
+}
+.gpv-profile .gp-btn {
+  margin: 0 14px;
+}
+.gpv-more {
+  display: grid;
+  gap: 13px;
+  padding: 18px 14px 0;
+}
+.gpv-more .ss-bar:first-of-type {
+  margin-top: 8px;
+}
+.gpv-more .gp-line {
+  font-size: 14px;
+}
+
+/* One tag, two rounds. In the second round it is what people missed: small,
+   faint, no label and no sign it opens. In the final design the same tag
+   grows its shield, its word and its chevron. */
+.gpv-tag {
+  --t: 0.55s var(--gp-travel);
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: #ecf6ee;
+  color: #8fbf9c;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  transition:
+    height var(--t),
+    column-gap var(--t),
+    padding var(--t),
+    border-radius var(--t),
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+.gpv-tag[data-final] {
+  column-gap: 4px;
+  height: 30px;
+  padding: 0 9px 0 9px;
+  border-radius: 15px;
+  background: var(--gp-ok-bg);
+  color: var(--gp-ok);
+}
+.gpv-tag[data-final][data-hover] {
+  background: #c9ebd1;
+}
+.gpv-tag[data-final][data-pressed] {
+  background: #b9e3c3;
+}
+.gpv-tag__i {
+  display: grid;
+  place-items: center;
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    width var(--t),
+    opacity 0.2s ease;
+}
+.gpv-tag__i svg {
+  flex: none;
+}
+.gpv-tag[data-final] .gpv-tag__i {
+  width: 16px;
+  opacity: 1;
+  transition:
+    width var(--t),
+    opacity 0.25s ease 0.3s;
+}
+.gpv-tag__i:last-child {
+  justify-items: end;
+}
+
+/* How we checked */
+.gpv-score {
+  padding: 0 20px;
+}
+.gpv-score__h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 58px;
+  margin-left: -4px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.gpv-score__n {
+  width: max-content;
+  margin-top: 8px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 52px;
+  color: var(--gp-ok);
+}
+.gpv-score__n b {
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.gpv-meter {
+  position: relative;
+  height: 10px;
+  margin: 12px 0 9px;
+  border-radius: 5px;
+  background: #e6eae4;
+}
+.gpv-meter span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 5px;
+  background: #1c7a45;
+  transition: width 0.9s var(--gp-arrive) 0.25s;
+}
+.gpv-score[data-on] .gpv-meter span {
+  width: 97%;
+}
+.gpv-meter i {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: 80%;
+  width: 2px;
+  border-radius: 1px;
+  background: #14201a;
+}
+.gpv-score .gp-sub {
+  font-size: 13.5px;
+}
+.gpv-checks {
+  display: grid;
+  margin-top: 16px;
+}
+.gpv-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 50px;
+  border-top: 1px solid var(--ss-line);
+  font-size: 15px;
+  font-weight: 600;
+}
+.gpv-check span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--gp-ok-bg);
+  color: var(--gp-ok);
+}
+.gpv-score .gpv-more {
+  padding-inline: 0;
+}
+.gpv-num .ss-roll .ss-roll__mid {
+  padding-right: 0.1em;
+  margin-right: -0.1em;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.gp-box {
+  padding: 11px 13px 12px;
+  border-radius: 13px;
+  background: var(--gp-ok-bg);
+  color: var(--gp-ok);
+}
+.gp-box__t {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 19px;
+}
+.gp-box__p {
+  text-wrap: pretty;
+  margin-top: 1px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.gp-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ss-text);
+}
+.gp-line svg {
+  flex: none;
+  color: var(--ss-text-faint);
+}
+
+/* Screens inside the panel: the old one clears, then the new one slides in
+   a touch, the prototype's own view change */
+.gp-view {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform;
+  transform: translateX(10px);
+  transition:
+    opacity 0.12s ease,
+    visibility 0s 0.12s,
+    transform 0s 0.12s;
+}
+.gp-view[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.22s ease 0.1s,
+    visibility 0s 0.1s,
+    transform 0.32s var(--gp-arrive) 0.1s;
+}

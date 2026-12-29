@@ -1,0 +1,99 @@
+---
+// Frame for an animated scene (components/green-pages): the scene, a caption and a pause button.
+// The scenes loop next to text, so readers need a way to stop them (WCAG 2.2.2).
+interface Props {
+  /** Says what the animation is, e.g. that it is a recreation or an untested concept */
+  caption: string;
+}
+const { caption } = Astro.props;
+---
+
+<figure class="cs-demo" data-demo>
+  <slot />
+  <figcaption>
+    <span>{caption}</span>
+    <button type="button" aria-label="Pause animation">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+        <path class="pause" d="M2 1h3v10H2zM7 1h3v10H7z"></path>
+        <path class="play" d="M2.5 1l8 5-8 5z"></path>
+      </svg>
+      <span>Pause</span>
+    </button>
+  </figcaption>
+</figure>
+
+<script>
+  import { PAUSE } from '../green-pages/scripts/pause';
+
+  document.querySelectorAll<HTMLElement>('[data-demo]').forEach((demo) => {
+    const scene = demo.firstElementChild!;
+    const button = demo.querySelector('button')!;
+    button.addEventListener('click', () => {
+      const paused = demo.toggleAttribute('data-paused');
+      scene.dispatchEvent(new CustomEvent(PAUSE, { detail: paused }));
+      button.querySelector('span')!.textContent = paused ? 'Play' : 'Pause';
+      button.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+    });
+  });
+</script>
+
+<style>
+  .cs-demo {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+  }
+  /* Fill the column on tablets, where it is wider than some scenes */
+  .cs-demo > :global(.gp) {
+    max-width: none;
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 32px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    color: var(--text-50);
+  }
+  button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: 8px;
+    color: var(--text-80);
+  }
+  button:hover {
+    background: var(--surface-3);
+    color: var(--white);
+  }
+  .play,
+  [data-paused] .pause {
+    display: none;
+  }
+  [data-paused] .play {
+    display: inline;
+  }
+  /* Nothing moves, so there is nothing to pause */
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      display: none;
+    }
+  }
+  @media (scripting: none) {
+    button {
+      display: none;
+    }
+  }
+  @media (max-width: 809.98px) {
+    button {
+      min-height: 44px;
+    }
+  }
+</style>

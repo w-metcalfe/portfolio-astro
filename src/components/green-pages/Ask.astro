@@ -1,0 +1,55 @@
+---
+// 4. Contact: from the people behind the research to a message in one of their
+// inboxes, without leaving the draft. 16 seconds.
+import Browser from './parts/Browser.astro';
+import ExtensionStage from './parts/ExtensionStage.astro';
+import Panel from './parts/Panel.astro';
+---
+
+<ExtensionStage tag="gp-ask" label="Animation: opening an author's profile, saving their contact, and sending them a question without leaving the draft.">
+  <Browser />
+  <Panel view="passage" views={['passage', 'profile', 'compose', 'sent']} toast="Johnny is in your contacts" />
+</ExtensionStage>
+
+<script>
+  import { bindPanel, HOME, scrollTo, type View } from './scripts/extension';
+  import { defineScene } from './scripts/stage';
+
+  type State = { view: View; saved: boolean; asked: boolean; toast: boolean };
+
+  defineScene<State>('gp-ask', {
+    initial: { view: 'passage', saved: false, asked: false, toast: false },
+    poster: { view: 'sent', saved: true, asked: true, toast: false },
+    bind: bindPanel,
+    async script(a) {
+      await a.wait(400);
+      await scrollTo(a, 'body-passage', 'related', 900);
+      await a.wait(300);
+      await a.click({ at: 'ask-johnny', x: 0.66, y: 0.7 });
+      await a.set({ view: 'profile' });
+      await a.wait(1100);
+      await a.click({ at: 'save', x: 0.85, y: 0.75 });
+      await a.set({ saved: true });
+      await a.wait(120);
+      await a.set({ toast: true });
+      await a.wait(1300);
+      await a.click({ at: 'message', x: 0.76, y: 0.6 });
+      await a.set({ view: 'compose', toast: false });
+      await a.wait(800);
+      await a.click({ at: 'starter', x: 0.9, y: 0.8 });
+      await a.set({ asked: true });
+      await a.wait(1700);
+      await scrollTo(a, 'body-compose', 'from', 600);
+      await a.click({ at: 'send', x: 0.84, y: 0.6 });
+      await a.set({ view: 'sent' });
+      await a.wait(2600);
+
+      await a.click({ at: 'done', x: 0.86, y: 0.6 });
+      await a.set({ view: 'passage' });
+      await a.wait(300);
+      await a.snap({ saved: false, asked: false });
+      await a.move(HOME);
+      await a.wait(200);
+    },
+  });
+</script>

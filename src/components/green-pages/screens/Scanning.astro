@@ -1,0 +1,30 @@
+---
+import Icon from '../parts/Icon.astro';
+
+const STEPS = ['Reading 5 sections', 'Matching passages to research', 'Checking authors'];
+---
+
+<div class="gx-scan">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div class="gx-h1" data-big>
+      Reading your draft
+    </div>
+    <p class="gx-dim">Cedar Ridge restoration plan</p>
+  </div>
+  <ul class="gx-steps">
+    {STEPS.map((step, i) => (
+      <li data-s={i ? 'wait' : 'busy'}>
+        <span>
+          <Icon name="check" size={16} weight={2.4} />
+          <b />
+        </span>
+        {step}
+      </li>
+    ))}
+  </ul>
+  <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px">
+    {[128, 72, 72].map((height) => (
+      <div style={`height: ${height}px; border-radius: 16px; background: var(--soft)`} />
+    ))}
+  </div>
+</div>

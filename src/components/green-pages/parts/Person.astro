@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  avatar: ImageMetadata;
+  name: string;
+  role: string;
+  /** How sure Green Pages is that they are who they say */
+  score: string;
+  target?: string;
+}
+const { avatar, name, role, score, target } = Astro.props;
+---
+
+<div class="gx-row" data-target={target}>
+  <img class="gx-av" src={avatar.src} alt="" width="44" height="44" />
+  <div class="gx-grow">
+    <div class="gx-one gx-b6">{name}</div>
+    <div class="gx-cap gx-one">{role}</div>
+  </div>
+  <span class="gx-pill">
+    <Icon name="shield" size={14} weight={2.2} />
+    {score}
+  </span>
+</div>

@@ -1,0 +1,54 @@
+---
+import hills from '../art/cover-hills.svg';
+import sarah from '../art/sarah.svg';
+import Icon from '../parts/Icon.astro';
+
+const PASSAGES = [
+  ['Woody cover has crept in from the eastern edge ever since', '2 papers, 2 people to ask'],
+  ['Controlled burns in early spring should clear thatch and give warm-season grasses room to recover', '3 papers, 3 people to ask'],
+  ['Ground-nesting birds are our main measure of success', '2 papers, 2 people to ask'],
+  ['A local seed mix costs more but should hold up better in dry years', '2 papers, 2 people to ask'],
+];
+---
+
+<div class="gx-pad" style="display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <p class="gx-cap">Reading Cedar Ridge restoration plan</p>
+    <div class="gx-h1">5 passages connect to other work</div>
+  </div>
+  <div class="gx-similar">
+    <img src={hills.src} alt="" />
+    <div>
+      <img class="gx-av" src={sarah.src} alt="" width="52" height="52" style="margin-top: -16px; box-shadow: 0 0 0 3px #f1f3ef" />
+      <div class="gx-grow" style="padding-top: 12px">
+        <div style="font-weight: 700">A similar project exists</div>
+        <div class="gx-14 gx-dim" style="margin-top: 4px">
+          Sarah Parrot ran burns and bird counts on one shared schedule for six years.
+        </div>
+        <span class="gx-link" style="margin-top: 8px">
+          See the project
+        </span>
+      </div>
+    </div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <div class="gx-h2" style="margin-bottom: 4px">
+      In your draft
+    </div>
+    <div class="gx-rows" data-gap>
+      {PASSAGES.map(([quote, found]) => (
+        <div class="gx-row">
+          <div class="gx-grow">
+            <div class="gx-two">
+              <span class="gx-q">{quote}</span>
+            </div>
+            <div class="gx-cap" style="margin-top: 4px">
+              {found}
+            </div>
+          </div>
+          <Icon name="chev" size={18} class="gx-soft" />
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

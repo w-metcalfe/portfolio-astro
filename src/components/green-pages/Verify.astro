@@ -1,0 +1,178 @@
+---
+// Testing and final design: in the second round a cursor passes the faint 97%
+// and nothing invites a click. Final test turns that same tag into a labelled
+// button with a message below that explains it, and the figure rolls; now the
+// cursor clicks it and sees how the author was checked. Second round puts the
+// old design back, so the loop has a seen cause. 12 seconds.
+import prairie from './art/cover-prairie.svg';
+import johnny from './art/johnny.svg';
+import Bar from './parts/Bar.astro';
+import Icon from './parts/Icon.astro';
+import Roll from './parts/Roll.astro';
+import Stage from './parts/Stage.astro';
+import './styles/parts.css';
+import './styles/verify.css';
+
+const CHECKS = ['Email found in 22 places', 'Works at Virginia Tech', '3 verified papers'];
+---
+
+<Stage
+  tag="gp-verify"
+  label="Animation: a faint 97% tag becomes a labelled Verified 97% button with a short explanation below. Task completion goes from 40% to 100%."
+  width={704}
+  height={484}
+  cursor={{ x: 610, y: 440 }}
+>
+  <div class="gpv-side">
+    <div class="gpv-seg">
+      <span class="gpv-seg__thumb"></span>
+      <span class="gpv-seg__option" data-target="round-0" data-on>
+        Second round
+      </span>
+      <span class="gpv-seg__option" data-target="round-1">
+        Final test
+      </span>
+    </div>
+    <div>
+      <div class="gpv-num">
+        <Roll text="40%" />
+      </div>
+      <div class="gpv-cap">could check whether an author was verified</div>
+    </div>
+  </div>
+
+  <div class="gpv-card">
+    <div class="gp-view gpv-profile" data-on>
+      <img class="gpv-cover" src={prairie.src} alt="" />
+      <img class="gp-ava gpv-ava" src={johnny.src} alt="" />
+      <div class="gpv-name">
+        <span class="gpv-name__n" data-target="name">
+          Johnny Appleseed
+        </span>
+        <span class="gpv-tag" data-target="tag">
+          <span class="gpv-tag__i">
+            <Icon name="shield" size={16} weight={2.2} />
+          </span>
+          <Roll text="97%" variant="fade" />
+          <span class="gpv-tag__i">
+            <Icon name="chev" size={14} weight={2.4} />
+          </span>
+        </span>
+      </div>
+      <div class="gpv-role">Fire ecologist, Virginia Tech</div>
+      <div class="gpv-drop">
+        <div>
+          <div class="gpv-boxwrap">
+            <div class="gp-box">
+              <div class="gp-box__t">Verified author</div>
+              <div class="gp-box__p">We found this email in 22 places on the web and it matches Johnny’s published work.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gp-btn">
+        <Icon name="mail" size={18} />
+        <span class="gp-btn__label">Send a message</span>
+      </div>
+      <div class="gpv-more">
+        <div class="gp-line">
+          <Icon name="mail" size={18} />
+          johnnyappleseed@gmail.com
+        </div>
+        <div class="gp-line">
+          <Icon name="pin" size={18} />
+          Charleston, West Virginia
+        </div>
+        <Bar w={150} h={12} r={4} tone={3} />
+        {[296, 262, 284, 200].map((w) => (
+          <Bar w={w} h={8} r={4} tone={1} />
+        ))}
+      </div>
+    </div>
+
+    <div class="gp-view gpv-score">
+      <div class="gpv-score__h">
+        <Icon name="back" weight={2} />
+        How we checked Johnny
+      </div>
+      <div class="gpv-score__n" data-target="score">
+        <b>97%</b>
+        {' verified'}
+      </div>
+      <div class="gpv-meter">
+        <span></span>
+        <i></i>
+      </div>
+      <div class="gp-sub">Authors are verified at 80% or higher.</div>
+      <div class="gpv-checks">
+        {CHECKS.map((check) => (
+          <div class="gpv-check">
+            <span>
+              <Icon name="check" size={14} weight={2.6} />
+            </span>
+            {check}
+          </div>
+        ))}
+      </div>
+      <div class="gpv-more">
+        <Bar w={130} h={12} r={4} tone={3} />
+        {[296, 262, 284].map((w) => (
+          <Bar w={w} h={8} r={4} tone={1} />
+        ))}
+      </div>
+    </div>
+  </div>
+</Stage>
+
+<script>
+  import { roll } from './scripts/roll';
+  import { defineScene, flag } from './scripts/stage';
+
+  type State = { final: boolean; score: boolean };
+
+  defineScene<State>('gp-verify', {
+    initial: { final: false, score: false },
+    poster: { final: true, score: false },
+    // The cursor rests on purpose here: it is looking for something to click
+    idle: false,
+    bind(stage) {
+      const get = (selector: string) => stage.querySelector<HTMLElement>(selector);
+      const [seg, second, last] = [get('.gpv-seg'), get('[data-target="round-0"]'), get('[data-target="round-1"]')];
+      const [num, tag, drop] = [get('.gpv-num'), get('.gpv-tag'), get('.gpv-drop')];
+      const [figure, tagLabel] = [get('.gpv-num .ss-roll'), get('.gpv-tag .ss-roll')];
+      const [profile, score] = [get('.gpv-profile'), get('.gpv-score')];
+      return (s) => {
+        [seg, num, tag].forEach((el) => flag(el, 'final', s.final));
+        flag(second, 'on', !s.final);
+        flag(last, 'on', s.final);
+        flag(drop, 'open', s.final);
+        roll(figure, s.final ? '100%' : '40%');
+        roll(tagLabel, s.final ? 'Verified 97%' : '97%');
+        flag(profile, 'on', !s.score);
+        flag(score, 'on', s.score);
+      };
+    },
+    async script(a) {
+      await a.wait(500);
+      await a.move({ at: 'tag', x: 0.5, y: 1.9 }, { duration: 800 });
+      await a.wait(650);
+      await a.move({ at: 'name', x: 0.3, y: 2.5 }, { duration: 650 });
+      await a.wait(450);
+
+      await a.click({ at: 'round-1', x: 0.86, y: 0.72 });
+      await a.set({ final: true });
+      await a.wait(2300);
+
+      await a.click({ at: 'tag', x: 0.93, y: 0.72 });
+      await a.set({ score: true });
+      await a.wait(400);
+      await a.move({ at: 'score', x: 1.45, y: 0.5 });
+      await a.wait(2600);
+
+      await a.click({ at: 'round-0', x: 0.12, y: 0.78 });
+      await a.set({ final: false, score: false });
+      await a.wait(500);
+      await a.move({ x: 610, y: 440 });
+    },
+  });
+</script>

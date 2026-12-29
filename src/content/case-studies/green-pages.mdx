@@ -3,6 +3,11 @@ title: "Green Pages UX Case Study | William Metcalfe"
 description: "An award-winning browser extension that enables effortless collaboration and author verification to streamline online workflow."
 ---
 
+import Discover from '../../components/green-pages/Discover.astro';
+import Verify from '../../components/green-pages/Verify.astro';
+import Ask from '../../components/green-pages/Ask.astro';
+import Agree from '../../components/green-pages/Agree.astro';
+
 <Stack gap={24} align="start">
 
   <Stack gap={24} align="start">
@@ -143,11 +148,13 @@ description: "An award-winning browser extension that enables effortless collabo
 
     ### <Dim>Instead of asking people to visit another website, we designed</Dim> an extension that finds related research as they read or write.
 
-    It highlights passages in a report that connect to other work. From there, people can open the research, check the author, and reach out directly.
+    It highlights passages in a report that connect to other work. Selecting one opens the related papers and the people behind them, right beside the draft.
 
   </Stack>
 
-  <Image src="lcQZ4JfiZyXXfkoLImUVM7fDOQY.png" ratio="1.45455/1" />
+  <Demo caption="Animated recreation of the design, with sample content.">
+    <Discover />
+  </Demo>
 
 </Stack>
 
@@ -169,19 +176,45 @@ description: "An award-winning browser extension that enables effortless collabo
 
     ### <Dim>I refined the design, and in the final test</Dim> author verification went from 40% to 100%.
 
-    The final version shows the verification score beside the author's name, with a short message below that explains it.
+    The verification score became a labelled button beside the author's name, with a short message below that explains it. Selecting it shows how the author was checked.
 
   </Stack>
 
+  <Demo caption="Animated recreation of the design, with sample content.">
+    <Verify />
+  </Demo>
+
+  <Stack gap={20} align="start">
+
+    ### <Dim>Once people know an author is verified, they can</Dim> ask a question without leaving the draft.
+
+    This responds to what we heard in our interviews, that knowledge lived in personal networks. People can save an author as a contact or message them from the same panel.
+
+  </Stack>
+
+  <Demo caption="Animated recreation of the design, with sample content.">
+    <Ask />
+  </Demo>
+
 </Stack>
 
-<Stack gap={20} align="start">
+<Stack gap={24} align="start">
 
-  <Eyebrow>REFLECTION</Eyebrow>
+  <Stack gap={20} align="start">
 
-  ### <Dim>In hindsight, I would have explored</Dim> how AI could help people move from reading to acting.
+    <Eyebrow>REFLECTION</Eyebrow>
 
-  Summarizing findings or showing where sources agree could shorten that step. The same idea could also support other research-driven fields, with further development and testing.
+    ### <Dim>In hindsight, I would have explored</Dim> how AI could help people move from reading to acting.
+
+    Summarizing findings or showing where sources agree could shorten that step. In this concept, the extension compares three papers, points out a caution, and adds a citation to the draft.
+
+  </Stack>
+
+  <Demo caption="A later concept with sample content. Not part of the tested design.">
+    <Agree />
+  </Demo>
+
+  The same idea could also support other research-driven fields, with further development and testing.
 
 </Stack>
 

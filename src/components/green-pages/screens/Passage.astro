@@ -1,0 +1,59 @@
+---
+import barbara from '../art/barbara.svg';
+import johnny from '../art/johnny.svg';
+import burns from '../art/paper-burns.svg';
+import calendar from '../art/paper-calendar.svg';
+import grasslands from '../art/paper-grasslands.svg';
+import sarah from '../art/sarah.svg';
+import Icon from '../parts/Icon.astro';
+import Person from '../parts/Person.astro';
+
+const PAPERS = [
+  { cover: burns, title: 'The Effect of Controlled Burns', by: 'Appleseed, J.; Schmidt, B., 2017', target: 'work-burns' },
+  { cover: calendar, title: 'Fire and Nesting on a Shared Calendar', by: 'Parrot, S.; Appleseed, J., 2021' },
+  { cover: grasslands, title: 'Grasslands Conservation', by: 'Appleseed, J.; Parrot, S.; McKelvie, H., 2017' },
+];
+---
+
+<div class="gx-pad" style="display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <p class="gx-cap">From your draft</p>
+    <div class="gx-quote" style="text-wrap: pretty">
+      <span class="gx-q">Controlled burns in early spring should clear thatch and give warm-season grasses room to recover</span>
+    </div>
+  </div>
+  <div data-target="related">
+    <div class="gx-h2" style="margin-bottom: 8px">
+      Related work
+    </div>
+    <div class="gx-rows" data-gap>
+      {PAPERS.map(({ cover, title, by, target }) => (
+        <div class="gx-row" data-top data-target={target}>
+          <img class="gx-cover" src={cover.src} alt="" width="54" height="72" />
+          <div class="gx-grow">
+            <div class="gx-b6" style="line-height: 1.3">
+              {title}
+            </div>
+            <div class="gx-cap" style="margin-top: 2px">
+              {by}
+            </div>
+            <div class="gx-verified">
+              <Icon name="shield" size={15} weight={2.2} />
+              Verified
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div>
+    <div class="gx-h2" style="margin-bottom: 8px">
+      People to ask
+    </div>
+    <div class="gx-rows">
+      <Person avatar={johnny} name="Johnny Appleseed" role="Fire ecologist" score="97%" target="ask-johnny" />
+      <Person avatar={sarah} name="Sarah Parrot" role="Grassland bird biologist" score="97%" />
+      <Person avatar={barbara} name="Barbara Schmidt" role="Prairie restoration lead" score="94%" />
+    </div>
+  </div>
+</div>

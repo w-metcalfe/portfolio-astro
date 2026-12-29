@@ -1,0 +1,30 @@
+---
+import johnny from '../art/johnny.svg';
+import Icon from '../parts/Icon.astro';
+---
+
+<div class="gx-pad" style="flex: 1; display: flex; flex-direction: column; gap: 24px">
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px">
+    <span style="display: flex">
+      <img class="gx-av" src={johnny.src} alt="" width="64" height="64" style="margin-right: -14px; box-shadow: 0 0 0 4px #fff" />
+      <span class="gx-sentmark">
+        <Icon name="check" size={28} weight={2.2} />
+      </span>
+    </span>
+    <div class="gx-h1" data-big style="margin-top: 8px">
+      Message sent to Johnny
+    </div>
+    <p class="gx-dim">Replies go to maya.chen@cedarridge.org and to your Green Pages inbox.</p>
+    <span class="gx-link" style="align-self: flex-start">
+      Undo send
+    </span>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div class="gx-btn" data-target="done">
+      Back to related work
+    </div>
+    <div class="gx-btn" data-sec>
+      View in inbox
+    </div>
+  </div>
+</div>

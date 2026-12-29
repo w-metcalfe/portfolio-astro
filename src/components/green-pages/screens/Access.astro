@@ -1,0 +1,40 @@
+---
+const PERMISSIONS = [
+  ['Documents I am writing', 'Marks passages that match other research'],
+  ['Research articles I open', 'Shows authors and checks sources'],
+  ['Suggest people to ask', 'Shows authors next to each match'],
+];
+---
+
+<div class="gx-access">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div class="gx-h1" data-big>
+      Choose what Green Pages can read
+    </div>
+    <p class="gx-dim">You can change this at any time in settings.</p>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    {PERMISSIONS.map(([title, detail]) => (
+      <div class="gx-box gx-allow">
+        <div class="gx-grow">
+          <div class="gx-b6">{title}</div>
+          <div class="gx-cap" style="margin-top: 2px">
+            {detail}
+          </div>
+        </div>
+        <span class="gx-sw">
+          <i />
+        </span>
+      </div>
+    ))}
+  </div>
+  <p class="gx-cap">Your draft stays on this device. Only short phrases are sent to find matches, and they are not stored.</p>
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
+    <div class="gx-btn" data-target="continue">
+      Continue
+    </div>
+    <div class="gx-btn" data-sec>
+      Back
+    </div>
+  </div>
+</div>

@@ -1,0 +1,72 @@
+---
+import barbara from '../art/barbara.svg';
+import priya from '../art/priya.svg';
+import tomas from '../art/tomas.svg';
+import Icon from '../parts/Icon.astro';
+
+const REASONS = [
+  ['Peer reviewed', 'Published in Prairie Ecology, 2017'],
+  ['All 2 authors verified', 'Johnny Appleseed, Barbara Schmidt'],
+  ['Used by other researchers', 'Cited in later work on Green Pages'],
+];
+const REVIEWS = [
+  { avatar: barbara, name: 'Barbara Schmidt', text: 'Clear methods. We repeated the count design at two of our own sites.' },
+  { avatar: tomas, name: 'Tomas Lindqvist', text: 'Useful for small teams. The schedule in the appendix saved us time.' },
+  { avatar: priya, name: 'Priya Nair', text: 'I would like to see a longer follow-up, but the results hold up.' },
+];
+---
+
+<div class="gx-pad" style="display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <div class="gx-h1">Why this article is verified</div>
+    <p class="gx-cap">The Effect of Controlled Burns</p>
+  </div>
+  <ul class="gx-box" data-ok style="padding: 4px 16px">
+    {REASONS.map(([title, detail]) => (
+      <li style="display: flex; gap: 12px; padding: 12px 0">
+        <span style="margin-top: 1px">
+          <Icon name="check" weight={2.2} />
+        </span>
+        <div>
+          <div class="gx-b6">{title}</div>
+          <div class="gx-14">{detail}</div>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <div>
+    <div class="gx-h2" style="margin-bottom: 8px">
+      Reviews from researchers
+    </div>
+    <ul style="display: flex; flex-direction: column; gap: 16px">
+      {REVIEWS.map(({ avatar, name, text }) => (
+        <li style="display: flex; gap: 12px">
+          <img class="gx-av" src={avatar.src} alt="" width="36" height="36" />
+          <div class="gx-grow gx-14">
+            <div class="gx-b6">{name}</div>
+            <div class="gx-dim">{text}</div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div>
+    <div class="gx-h2" style="margin-bottom: 8px">
+      Who has used it
+    </div>
+    <ul class="gx-14" style="display: flex; flex-direction: column; gap: 12px">
+      <li style="display: flex; gap: 12px">
+        <Icon name="quote" />
+        <span>
+          <strong>Daniel Okafor</strong> cites this paper
+        </span>
+      </li>
+      <li style="display: flex; gap: 12px">
+        <Icon name="page" />
+        <span>
+          <strong>Tomas Lindqvist</strong> used it for his own research
+        </span>
+      </li>
+    </ul>
+  </div>
+</div>
