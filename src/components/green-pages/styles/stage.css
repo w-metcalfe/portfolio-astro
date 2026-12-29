@@ -21,7 +21,9 @@
 }
 
 /* The scene is laid out at its design size (--w by --h) and scaled to its
-   column. tan(atan2()) turns the two lengths into the plain number scale wants. */
+   column. stage.ts measures the column and sets --scale. The CSS-only way,
+   tan(atan2()) on two lengths, gives wrong numbers in Safari. The values here
+   are for the site's desktop column, for when there is no JavaScript. */
 .gp {
   position: relative;
   display: block;
@@ -29,7 +31,12 @@
   max-width: calc(var(--w) * 1px);
   aspect-ratio: var(--w) / var(--h);
   margin-inline: auto;
-  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 12px;
+  --scale: 1;
+}
+.gp.gx {
+  --scale: 0.8;
 }
 
 .ss-stage {
@@ -58,7 +65,7 @@
   left: 0;
   width: calc(var(--w) * 1px);
   height: calc(var(--h) * 1px);
-  transform: scale(tan(atan2(100cqw, var(--w) * 1px)));
+  transform: scale(var(--scale));
   transform-origin: 0 0;
   overflow: hidden;
   /* Not drawn until it is near the screen, so its fonts and artwork wait too */

@@ -6,15 +6,13 @@
   .gp.gx {
     --w: 432 !important;
     --h: 681 !important;
-    overflow: hidden;
-    border-radius: 12px;
   }
   .gx .ss-stage {
     --view-x: -416px;
     width: 880px;
     height: 800px;
     border-radius: 0;
-    transform: scale(tan(atan2(100cqw, 432px))) translate(var(--view-x), -111px);
+    transform: scale(var(--scale)) translate(var(--view-x), -111px);
     transition: transform 0.6s var(--gp-travel);
   }
   .gx:has([data-view='home'][data-on]) .ss-stage {

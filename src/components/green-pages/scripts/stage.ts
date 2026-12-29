@@ -351,6 +351,15 @@ function mount<S extends object>(host: HTMLElement, scene: Scene<S>, life: Abort
     if (!onScreen || document.hidden || reduced.matches) stop();
     else void start();
   };
+  // --w changes on phones (styles/small.css), so it is read each time
+  const fit = () => {
+    const width = Number(getComputedStyle(host).getPropertyValue('--w'));
+    if (width && host.clientWidth) host.style.setProperty('--scale', String(host.clientWidth / width));
+  };
+  const ro = new ResizeObserver(fit);
+  fit();
+  ro.observe(host);
+
   const io = new IntersectionObserver((entries) => {
     onScreen = entries[entries.length - 1].isIntersecting;
     update();
@@ -372,6 +381,7 @@ function mount<S extends object>(host: HTMLElement, scene: Scene<S>, life: Abort
   reduced.addEventListener('change', update, { signal: life });
   life.addEventListener('abort', () => {
     io.disconnect();
+    ro.disconnect();
     stop();
   });
 }
