@@ -1,0 +1,119 @@
+---
+// Testing, second round: the older panel, redrawn from its wireframe. Someone
+// checking whether Helen is verified reads past the faint 50% twice, because
+// nothing about it says it opens. Then the panel dims around it, and pressing
+// it shows the explanation most people never reached. 12 seconds.
+import priya from './art/priya.svg';
+import grasslands from './art/paper-grasslands.svg';
+import Browser from './parts/Browser.astro';
+import ExtensionStage from './parts/ExtensionStage.astro';
+import Icon from './parts/Icon.astro';
+import './styles/missed.css';
+
+const NAV = ['home', 'book', 'search'] as const;
+---
+
+<ExtensionStage
+  tag="gp-missed"
+  label="Animation: in the second-round design, a cursor searches an author's profile and passes a faint 50% tag that does not look clickable. Selecting the tag opens a message saying the author is not yet verified."
+>
+  <Browser />
+  <div class="gx-panel gxm" data-on>
+    <div class="gxm-body">
+      <img class="gx-av gxm-ava" src={priya.src} alt="" />
+      <div class="gxm-name">
+        <Icon name="bookmark" size={17} />
+        <span data-target="name">Helen McKelvie</span>
+        <span class="gxm-tag" data-target="tag">
+          <i></i>
+          50%
+        </span>
+      </div>
+      <div class="gxm-drop">
+        <div>
+          <div class="gxm-box">
+            <p>
+              We found this email <b>only once</b> on the web and it has not yet been verified.
+            </p>
+            <div class="gxm-src">
+              <span>www/linkedin/helenmckelvie.com</span>
+              <span>Jan 23, 2019</span>
+            </div>
+            <span class="gxm-verify">verify</span>
+          </div>
+        </div>
+      </div>
+      <div class="gxm-contact" data-target="contact">
+        <p>hmck@gmail.com</p>
+        <p>123-414-5912</p>
+        <p>Atlanta, GA</p>
+        <p class="gxm-touch">Helen has been in touch with Johnny Appleseed recently.</p>
+      </div>
+      <div class="gxm-btn">Send a Message</div>
+      <div class="gxm-work" data-target="work">
+        <div class="gxm-h">Other Work</div>
+        <div class="gxm-paper">
+          <img class="gx-cover" src={grasslands.src} alt="" width="42" height="56" />
+          <div>
+            <b>Grasslands Conservation</b>
+            <p>Appleseed, J.; Parrot, S.; McKelvie, H., 2017</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="gxm-nav">
+      {NAV.map((name) => (
+        <span>
+          <Icon name={name} size={27} />
+        </span>
+      ))}
+    </div>
+  </div>
+</ExtensionStage>
+
+<script>
+  import { HOME } from './scripts/extension';
+  import { defineScene, flag } from './scripts/stage';
+
+  type State = { spot: boolean; open: boolean };
+
+  defineScene<State>('gp-missed', {
+    initial: { spot: false, open: false },
+    poster: { spot: false, open: true },
+    // The cursor rests on purpose here: it is looking for something to click
+    idle: false,
+    bind(stage) {
+      const panel = stage.querySelector('.gxm');
+      return (s) => {
+        flag(panel, 'spot', s.spot);
+        flag(panel, 'open', s.open);
+      };
+    },
+    async script(a) {
+      await a.wait(500);
+      await a.move({ at: 'name', x: 0.6, y: 1.5 }, { duration: 900 });
+      await a.wait(700);
+      await a.move({ at: 'contact', x: 0.42, y: 0.2 }, { duration: 600 });
+      await a.wait(600);
+      await a.move({ at: 'work', x: 0.62, y: 0.6 }, { duration: 750 });
+      await a.wait(600);
+      // Back up, over the tag, and nothing answers
+      await a.move({ at: 'tag', x: 0.7, y: 0.75 }, { duration: 800 });
+      await a.wait(350);
+      await a.move({ at: 'tag', x: 1.9, y: 3.2 }, { duration: 500 });
+      await a.wait(500);
+
+      await a.set({ spot: true });
+      await a.wait(1100);
+      await a.click({ at: 'tag', x: 0.8, y: 0.75 });
+      await a.set({ spot: false, open: true });
+      await a.wait(450);
+      await a.move({ at: 'tag', x: 2.1, y: 0.6 });
+      await a.wait(2700);
+
+      await a.set({ open: false });
+      await a.move(HOME, { duration: 800 });
+      await a.wait(200);
+    },
+  });
+</script>

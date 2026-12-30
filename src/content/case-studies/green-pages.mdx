@@ -4,6 +4,7 @@ description: "An award-winning browser extension that enables effortless collabo
 ---
 
 import Discover from '../../components/green-pages/Discover.astro';
+import Missed from '../../components/green-pages/Missed.astro';
 import Verify from '../../components/green-pages/Verify.astro';
 import Ask from '../../components/green-pages/Ask.astro';
 import Agree from '../../components/green-pages/Agree.astro';
@@ -166,11 +167,13 @@ import Agree from '../../components/green-pages/Agree.astro';
 
     ### <Dim>In the second round, people could find related research, but</Dim> only 40% could check whether an author was verified.
 
-    Many participants did not realize they could click the verification percentage. It didn't look interactive, and it didn't match how they expected verification to appear.
+    Many participants did not realize they could click the verification percentage, so they missed the explanation behind it. It didn't look interactive, and it didn't match how they expected verification to appear.
 
   </Stack>
 
-  <Image src="NAw3OEVt3Sdf6VKIXpIbdB4C6YU.png" ratio="1.45455/1" />
+  <Demo>
+    <Missed />
+  </Demo>
 
   <Stack gap={20} align="start">
 
