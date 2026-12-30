@@ -1,56 +1,29 @@
-/* Missed: the second-round panel, in the colours and layout of its wireframe. */
-.gxm {
-  justify-content: flex-start;
-  color: #333;
-}
-.gxm-body {
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-  padding: 44px 44px 0;
-}
-.gxm-ava {
-  width: 64px;
-  height: 64px;
-}
+/* Missed: the final design's profile with the second round's percentage on it. */
 .gxm-name {
   display: flex;
   align-items: center;
-  gap: 6px;
-  height: 26px;
-  margin: 12px 0 0 -23px;
-  font-size: 18px;
-  font-weight: 700;
-  white-space: nowrap;
+  gap: 10px;
 }
-/* What people missed: pale on pale, square like a label, and no hover state */
+/* What people missed: readable, but square and bare like a label. No shield, no
+   chevron, no hover. The final design's pill has all three. */
 .gxm-tag {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 17px;
-  margin-left: 6px;
-  padding: 0 9px;
-  background: #ffcb98;
-  color: #fbb03b;
-  font-size: 12px;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: var(--gp-warn-bg);
+  color: var(--gp-warn);
+  font-size: 13px;
   font-weight: 600;
+  line-height: 20px;
   transform-origin: 0 50%;
   transition: scale 0.5s var(--gp-travel);
-}
-.gxm-tag i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: currentColor;
 }
 .gxm-tag::after {
   content: '';
   position: absolute;
   inset: -5px;
-  border: 2px solid #0a84c9;
-  border-radius: 6px;
+  border: 2px solid var(--gp-warn);
+  border-radius: 8px;
   opacity: 0;
   scale: 1.25;
   transition:
@@ -59,21 +32,16 @@
 }
 
 /* Everything steps back but the tag */
-.gxm-ava,
-.gxm-name > :not(.gxm-tag),
-.gxm-contact,
-.gxm-btn,
-.gxm-work,
-.gxm-nav {
+.gx-panel:has(.gxm-tag) :is(.gx-prof-top, .gx-prof-id, .gxm-name > .gx-h1, .gxm-rest, .gx-prof > [data-target], .gx-nav) {
   transition: opacity 0.4s ease;
 }
-.gxm[data-spot] :is(.gxm-ava, .gxm-name > :not(.gxm-tag), .gxm-contact, .gxm-btn, .gxm-work, .gxm-nav) {
-  opacity: 0.22;
+.gx-panel[data-spot] :is(.gx-prof-top, .gx-prof-id, .gxm-name > .gx-h1, .gxm-rest, .gx-prof > [data-target], .gx-nav) {
+  opacity: 0.2;
 }
-.gxm[data-spot] .gxm-tag {
+.gx-panel[data-spot] .gxm-tag {
   scale: 1.3;
 }
-.gxm[data-spot] .gxm-tag::after {
+.gx-panel[data-spot] .gxm-tag::after {
   opacity: 1;
   scale: 1;
 }
@@ -86,7 +54,7 @@
     grid-template-rows 0.42s var(--gp-travel),
     opacity 0.2s ease;
 }
-.gxm[data-open] .gxm-drop {
+.gx-panel[data-open] .gxm-drop {
   grid-template-rows: 1fr;
   opacity: 1;
   transition:
@@ -98,85 +66,10 @@
   overflow: hidden;
 }
 .gxm-box {
-  margin-top: 16px;
-  padding: 13px 18px 12px;
-  border: 1px solid #fbb95c;
-  border-radius: 5px;
-  background: #ffe4bd;
-  font-size: 14px;
-  line-height: 19px;
-}
-.gxm-src {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-top: 8px;
-  color: #6b5f4e;
-  font-size: 12px;
-  white-space: nowrap;
-}
-.gxm-src span + span {
-  font-size: 10.5px;
-}
-.gxm-verify {
-  display: inline-block;
-  margin-top: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: underline;
-}
-
-.gxm-contact {
-  margin-top: 18px;
-  font-size: 13px;
-  line-height: 18px;
-}
-.gxm-touch {
-  margin-top: 10px !important;
-}
-.gxm-btn {
-  display: grid;
-  place-items: center;
-  height: 38px;
-  margin-top: 20px;
-  border-radius: 5px;
-  background: #0a84c9;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
-}
-.gxm-work {
-  margin-top: 24px;
-}
-.gxm-h {
-  font-size: 16px;
-  font-weight: 700;
-}
-.gxm-paper {
-  display: flex;
-  gap: 12px;
-  margin-top: 10px;
-  font-size: 12px;
-  line-height: 17px;
-}
-.gxm-paper b {
-  font-size: 14px;
-  line-height: 20px;
-}
-.gxm-nav {
-  display: grid;
-  flex: none;
-  grid-template-columns: repeat(3, 1fr);
-  height: 68px;
-  border-top: 1px solid #c9c9c9;
-}
-.gxm-nav span {
-  display: grid;
-  place-items: center;
-  justify-self: center;
-  width: 44px;
-  border-bottom: 5px solid transparent;
-}
-.gxm-nav span:first-child {
-  border-color: #fbb03b;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--gp-warn-bg);
+  color: var(--gp-warn);
+  line-height: 1.5;
 }

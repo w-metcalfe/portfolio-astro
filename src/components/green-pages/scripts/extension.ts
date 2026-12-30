@@ -49,7 +49,7 @@ export function bindBrowser(stage: HTMLElement) {
   };
 }
 
-export type View = 'welcome' | 'access' | 'scanning' | 'home' | 'passage' | 'paper' | 'articlecheck' | 'profile' | 'score' | 'compose' | 'sent';
+export type View = 'welcome' | 'access' | 'scanning' | 'home' | 'passage' | 'paper' | 'articlecheck' | 'profile' | 'unverified' | 'score' | 'compose' | 'sent';
 
 export interface PanelState {
   view: View;
