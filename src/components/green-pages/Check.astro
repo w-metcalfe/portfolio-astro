@@ -1,0 +1,51 @@
+---
+// 3. Trust: why the article is verified, then the person who wrote it, then
+// what their 97% is made of. 15 seconds.
+import Browser from './parts/Browser.astro';
+import ExtensionStage from './parts/ExtensionStage.astro';
+import Panel from './parts/Panel.astro';
+---
+
+<ExtensionStage
+  tag="gp-check"
+  label="Animation: Green Pages shows why an article is verified, who wrote it, and how the author's 97% verification score was reached."
+>
+  <Browser />
+  <Panel view="paper" views={['paper', 'articlecheck', 'profile', 'score']} />
+</ExtensionStage>
+
+<script>
+  import { bindPanel, HOME, scrollTo, type View } from './scripts/extension';
+  import { defineScene } from './scripts/stage';
+
+  defineScene<{ view: View }>('gp-check', {
+    initial: { view: 'paper' },
+    poster: { view: 'score' },
+    bind: bindPanel,
+    async script(a) {
+      await a.wait(500);
+      await a.click({ at: 'article-pill', x: 0.9, y: 0.7 });
+      await a.set({ view: 'articlecheck' });
+      await a.wait(1900);
+      await a.click('back-articlecheck');
+      await a.set({ view: 'paper' });
+      await a.wait(450);
+      await scrollTo(a, 'body-paper', 'cite-btn', 700, 12);
+      await a.wait(150);
+      await a.click({ at: 'author-johnny', x: 0.66, y: 0.7 });
+      await a.set({ view: 'profile' });
+      await a.wait(1500);
+      await a.click({ at: 'score-pill', x: 0.93, y: 0.7 });
+      await a.set({ view: 'score' });
+      await a.wait(3000);
+
+      await a.click('back-score');
+      await a.set({ view: 'profile' });
+      await a.wait(350);
+      await a.click('back-profile');
+      await a.set({ view: 'paper' });
+      await a.move(HOME);
+      await a.wait(300);
+    },
+  });
+</script>

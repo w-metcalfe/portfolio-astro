@@ -1,0 +1,16 @@
+---
+// The frame the five product scenes share: the prototype at its real pixel
+// sizes, drawn 880 wide.
+import '../styles/extension.css';
+import { HOME } from '../scripts/extension';
+import Stage from './Stage.astro';
+
+interface Props {
+  tag: `gp-${string}`;
+  label: string;
+}
+---
+
+<Stage {...Astro.props} class="gx" width={880} height={800} cursor={HOME} largeCursor>
+  <slot />
+</Stage>

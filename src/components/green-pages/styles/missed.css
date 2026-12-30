@@ -1,0 +1,75 @@
+/* Missed: the final design's profile with the second round's percentage on it. */
+.gxm-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* What people missed: readable, but square and bare like a label. No shield, no
+   chevron, no hover. The final design's pill has all three. */
+.gxm-tag {
+  position: relative;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: var(--gp-warn-bg);
+  color: var(--gp-warn);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  transform-origin: 0 50%;
+  transition: scale 0.5s var(--gp-travel);
+}
+.gxm-tag::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--gp-warn);
+  border-radius: 8px;
+  opacity: 0;
+  scale: 1.25;
+  transition:
+    opacity 0.3s ease,
+    scale 0.5s var(--gp-arrive);
+}
+
+/* Everything steps back but the tag */
+.gx-panel:has(.gxm-tag) :is(.gx-prof-top, .gx-prof-id, .gxm-name > .gx-h1, .gxm-rest, .gx-prof > [data-target], .gx-nav) {
+  transition: opacity 0.4s ease;
+}
+.gx-panel[data-spot] :is(.gx-prof-top, .gx-prof-id, .gxm-name > .gx-h1, .gxm-rest, .gx-prof > [data-target], .gx-nav) {
+  opacity: 0.2;
+}
+.gx-panel[data-spot] .gxm-tag {
+  scale: 1.3;
+}
+.gx-panel[data-spot] .gxm-tag::after {
+  opacity: 1;
+  scale: 1;
+}
+
+.gxm-drop {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.42s var(--gp-travel),
+    opacity 0.2s ease;
+}
+.gx-panel[data-open] .gxm-drop {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.5s var(--gp-travel),
+    opacity 0.3s ease 0.2s;
+}
+.gxm-drop > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.gxm-box {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--gp-warn-bg);
+  color: var(--gp-warn);
+  line-height: 1.5;
+}

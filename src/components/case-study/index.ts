@@ -4,6 +4,7 @@
 import Stack from './Stack.astro';
 import Image from './Image.astro';
 import Card from './Card.astro';
+import Demo from './Demo.astro';
 import Link from './Link.astro';
 import Chips from './Chips.astro';
 import Eyebrow from './Eyebrow.astro';
@@ -22,6 +23,7 @@ export const caseStudyComponents = {
   Stack,
   Image,
   Card,
+  Demo,
   Link,
   Chips,
   Eyebrow,

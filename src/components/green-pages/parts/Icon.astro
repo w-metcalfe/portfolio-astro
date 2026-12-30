@@ -1,0 +1,15 @@
+---
+import { ICONS, type IconName } from '../scripts/icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  weight?: number;
+  class?: string;
+}
+const { name, size = 20, weight = 1.75, class: className } = Astro.props;
+---
+
+<svg class:list={['gp-icon', className]} width={size} height={size} viewBox="0 0 24 24" stroke-width={weight}>
+  <path d={ICONS[name]}></path>
+</svg>

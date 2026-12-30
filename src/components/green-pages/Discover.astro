@@ -1,0 +1,51 @@
+---
+// 2. Discovery: a marked passage in the draft opens the research behind it,
+// the people to ask, and the paper itself. 12 seconds.
+import Browser from './parts/Browser.astro';
+import ExtensionStage from './parts/ExtensionStage.astro';
+import Panel from './parts/Panel.astro';
+---
+
+<ExtensionStage tag="gp-discover" label="Animation: a marked passage in the draft opens the related papers, the people behind them, and one paper in full.">
+  <Browser active={false} />
+  <Panel view="home" views={['home', 'passage', 'paper']} />
+</ExtensionStage>
+
+<script>
+  import { bindBrowser, bindPanel, HOME, scrollTo, type View } from './scripts/extension';
+  import { defineScene } from './scripts/stage';
+
+  type State = { view: View; active: boolean };
+
+  defineScene<State>('gp-discover', {
+    initial: { view: 'home', active: false },
+    poster: { view: 'passage', active: true },
+    bind(stage) {
+      const browser = bindBrowser(stage);
+      const panel = bindPanel(stage);
+      return (s) => {
+        browser(s);
+        panel(s);
+      };
+    },
+    async script(a) {
+      await a.wait(700);
+      await a.click({ at: 'mark-burns', x: 0.2, y: 0.93 });
+      await a.set({ view: 'passage', active: true });
+      await a.wait(1700);
+      await scrollTo(a, 'body-passage', 'related', 1000);
+      await a.wait(1100);
+      await a.click({ at: 'work-burns', x: 0.78, y: 0.82 });
+      await a.set({ view: 'paper' });
+      await a.wait(2900);
+
+      await a.click('back-paper');
+      await a.set({ view: 'passage' });
+      await a.wait(500);
+      await a.click('back-passage');
+      await a.set({ view: 'home', active: false });
+      await a.move(HOME);
+      await a.wait(300);
+    },
+  });
+</script>

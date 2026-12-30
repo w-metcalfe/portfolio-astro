@@ -1,0 +1,122 @@
+---
+// The extension's panel. Every screen a scene uses is in the page; `view` says
+// which one is up first, and the scene's script switches between them.
+import type { View } from '../scripts/extension';
+import Welcome from '../screens/Welcome.astro';
+import Access from '../screens/Access.astro';
+import Scanning from '../screens/Scanning.astro';
+import Home from '../screens/Home.astro';
+import Passage from '../screens/Passage.astro';
+import Paper from '../screens/Paper.astro';
+import ArticleCheck from '../screens/ArticleCheck.astro';
+import Profile from '../screens/Profile.astro';
+import Unverified from '../screens/Unverified.astro';
+import Score from '../screens/Score.astro';
+import Compose from '../screens/Compose.astro';
+import Sent from '../screens/Sent.astro';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  views: View[];
+  view: View;
+  /** What the toast says, in the scenes that show one */
+  toast?: string;
+}
+const { views, view, toast } = Astro.props;
+
+const SCREENS = {
+  welcome: Welcome,
+  access: Access,
+  scanning: Scanning,
+  home: Home,
+  passage: Passage,
+  paper: Paper,
+  articlecheck: ArticleCheck,
+  profile: Profile,
+  unverified: Unverified,
+  score: Score,
+  compose: Compose,
+  sent: Sent,
+};
+/** Screens under a header with a back button */
+const TITLES: Partial<Record<View, string>> = {
+  passage: 'Related work',
+  paper: 'Paper',
+  articlecheck: 'Article check',
+  score: 'Verification',
+  compose: 'Message',
+  sent: 'Message',
+};
+/** Screens that cover the navigation bar */
+const INTRO: View[] = ['welcome', 'access', 'scanning'];
+const NAV = [
+  ['home', 'Home'],
+  ['search', 'Search'],
+  ['book', 'Contacts'],
+  ['inbox', 'Inbox'],
+] as const;
+---
+
+<div class="gx-panel" data-on>
+  {views.map((id) => {
+    const Screen = SCREENS[id];
+    return (
+      <div class="gx-view" data-view={id} data-on={id === view ? '' : undefined} data-intro={INTRO.includes(id) ? '' : undefined}>
+        {id === 'home' && (
+          <div class="gx-head">
+            <Logo size={26} />
+            <span>Green Pages</span>
+            <div class="gx-ib">
+              <Icon name="sliders" />
+            </div>
+            <div class="gx-ib">
+              <Icon name="x" />
+            </div>
+          </div>
+        )}
+        {TITLES[id] && (
+          <div class="gx-head" data-sub>
+            <div class="gx-ib" data-target={`back-${id}`}>
+              <Icon name="back" />
+            </div>
+            <span>{TITLES[id]}</span>
+            <div class="gx-ib">
+              <Icon name="x" />
+            </div>
+          </div>
+        )}
+        <div class="ss-scroller">
+          <div class="ss-scroll" data-target={`body-${id}`}>
+            <div class="gx-sc">
+              <Screen />
+            </div>
+          </div>
+          <span class="ss-scroller__thumb" />
+        </div>
+      </div>
+    );
+  })}
+  {toast && (
+    <div class="gx-toast">
+      <span>{toast}</span>
+      <span class="gx-link" style="padding: 0 8px; flex: none">
+        Undo
+      </span>
+      <div class="gx-ib">
+        <Icon name="x" size={16} weight={2.2} />
+      </div>
+    </div>
+  )}
+  <div class="gx-nav">
+    {NAV.map(([icon, label], i) => (
+      <div data-cur={i === 0 ? '' : undefined}>
+        <span>
+          <Icon name={icon} weight={i ? 1.75 : 2.2} />
+          {icon === 'inbox' && <b>1</b>}
+        </span>
+        {label}
+      </div>
+    ))}
+  </div>
+</div>

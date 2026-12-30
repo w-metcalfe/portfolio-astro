@@ -1,0 +1,84 @@
+---
+// Second round: an author who isn't verified yet. The explanation stays shut
+// until the percentage is pressed, and the percentage looks like a plain label.
+import hills from '../art/cover-hills.svg';
+import grasslands from '../art/paper-grasslands.svg';
+import priya from '../art/priya.svg';
+import Icon from '../parts/Icon.astro';
+
+const CONTACT = [
+  { icon: 'mail', value: 'hmck@gmail.com' },
+  { icon: 'phone', value: '(404) 555-0123' },
+  { icon: 'pin', value: 'Atlanta, Georgia' },
+] as const;
+---
+
+<div class="gx-prof-top">
+  <img src={hills.src} alt="" style="display: block; width: 100%; height: 100%; object-fit: cover" />
+  <div class="gx-ib" data-float style="left: 12px">
+    <Icon name="back" />
+  </div>
+  <div class="gx-ib" data-float style="right: 12px">
+    <Icon name="x" />
+  </div>
+</div>
+<div class="gx-prof">
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div class="gx-prof-id" style="display: flex; justify-content: space-between; align-items: flex-end; position: relative">
+      <img class="gx-av" src={priya.src} alt="" style="box-shadow: 0 0 0 4px #fff" />
+      <span class="gx-chip">
+        <Icon name="bookmark" size={17} />
+        Save contact
+      </span>
+    </div>
+    <div class="gxm-name">
+      <div class="gx-h1" data-target="name">
+        Helen McKelvie
+      </div>
+      <span class="gxm-tag" data-target="tag">
+        50%
+      </span>
+    </div>
+  </div>
+  <div class="gxm-rest">
+    <div class="gxm-drop">
+      <div>
+        <div class="gx-box gx-14 gxm-box">
+          <p style="font-weight: 700; font-size: 15px">Not yet verified</p>
+          <p>We found this email only once on the web, on LinkedIn, and it has not yet been verified.</p>
+          <span class="gx-link" style="margin-top: 6px">
+            Verify this email
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="gx-btn">Send a message</div>
+  </div>
+  <div data-target="contact">
+    <div class="gx-h2" style="margin-bottom: 4px">
+      Contact
+    </div>
+    {CONTACT.map(({ icon, value }) => (
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 44px">
+        <Icon name={icon} class="gx-soft" />
+        <span class="gx-grow gx-14">{value}</span>
+      </div>
+    ))}
+  </div>
+  <div data-target="work">
+    <div class="gx-h2" style="margin-bottom: 8px">
+      Other work
+    </div>
+    <div class="gx-row" data-top style="padding: 0">
+      <img class="gx-cover" src={grasslands.src} alt="" width="48" height="64" />
+      <div class="gx-grow">
+        <div class="gx-b6" style="line-height: 1.3">
+          Grasslands Conservation
+        </div>
+        <div class="gx-cap" style="margin-top: 2px">
+          Appleseed, J.; Parrot, S.; McKelvie, H., 2017
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

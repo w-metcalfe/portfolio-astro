@@ -1,0 +1,42 @@
+/* The pieces verify and agree share. */
+.gp-sub {
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--ss-text-faint);
+}
+.gp-ava {
+  border-radius: 50%;
+  display: block;
+  object-fit: cover;
+}
+
+.gp-btn {
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 12px 0 9px;
+  border-radius: 12px;
+  background: var(--ss-accent);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 160ms ease;
+}
+.gp-btn[data-hover] {
+  background: #2c3b32;
+}
+.gp-btn[data-pressed] {
+  transform: scale(0.97);
+}
+/* Trimmed to its letters, so the words center on their ink beside the icon */
+.gp-btn__label {
+  display: block;
+  text-box: trim-both cap alphabetic;
+}

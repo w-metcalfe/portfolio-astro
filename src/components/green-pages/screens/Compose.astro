@@ -1,0 +1,67 @@
+---
+import johnny from '../art/johnny.svg';
+import Icon from '../parts/Icon.astro';
+
+const MESSAGE =
+  'Hi Johnny,\n\nI am planning spring burns at Cedar Ridge, a 140-hectare former prairie, and your work is close to ours. How did you decide how long to rest each unit?\n\nThank you,\nMaya Chen\nCedar Ridge Preserve';
+---
+
+<div class="gx-pad" style="display: flex; flex-direction: column; gap: 16px">
+  <div class="gx-h1">Message Johnny</div>
+  <div>
+    <div class="gx-lab">To</div>
+    <div style="display: flex; align-items: center; gap: 6px">
+      <span class="gx-to">
+        <img class="gx-av" src={johnny.src} alt="" width="28" height="28" />
+        Johnny Appleseed
+        <span style="margin-left: 3px">
+          <Icon name="x" size={14} weight={2.2} />
+        </span>
+      </span>
+      <span class="gx-chip" style="min-height: 36px">
+        <Icon name="plus" size={16} weight={2.2} />
+        Add
+      </span>
+    </div>
+  </div>
+  <div data-target="from">
+    <div class="gx-lab">Send from</div>
+    <div class="gx-in" data-pick>
+      maya.chen@cedarridge.org
+    </div>
+  </div>
+  {/* Each field holds its hint and its text, one over the other */}
+  <div>
+    <div class="gx-lab">Subject</div>
+    <div class="gx-in">
+      <span data-hint data-on>
+        Question about your burn schedule
+      </span>
+      <span>Question about your methods</span>
+    </div>
+  </div>
+  <div>
+    <div class="gx-lab">Message</div>
+    <div class="gx-starters">
+      <span class="gx-chip" data-target="starter">
+        Ask a question
+      </span>
+      <span class="gx-chip">Ask for a call</span>
+      <span class="gx-chip">Ask for data</span>
+    </div>
+    <div class="gx-in gx-msg">
+      <span data-hint data-on>
+        I am planning a spring burn at Cedar Ridge…
+      </span>
+      <span set:text={MESSAGE} />
+    </div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div class="gx-btn" data-target="send">
+      Send
+    </div>
+    <div class="gx-btn" data-sec>
+      Continue in your email app
+    </div>
+  </div>
+</div>

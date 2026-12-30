@@ -1,0 +1,68 @@
+---
+// 1. Onboarding: meet the extension, choose what it can read, and watch it
+// read the draft. Payoff: five passages light up and the panel lists them.
+// Reloading the page is the reset. 12 seconds.
+import Browser from './parts/Browser.astro';
+import ExtensionStage from './parts/ExtensionStage.astro';
+import Panel from './parts/Panel.astro';
+---
+
+<ExtensionStage
+  tag="gp-onboard"
+  label="Animation: opening Green Pages, choosing what it can read, and seeing five passages in a restoration draft light up with related research."
+>
+  <Browser lit={false} active={false} y={0} />
+  <Panel view="welcome" views={['welcome', 'access', 'scanning', 'home']} />
+</ExtensionStage>
+
+<script>
+  import { bindBrowser, bindPanel, HOME, type View } from './scripts/extension';
+  import { defineScene } from './scripts/stage';
+
+  type State = { open: boolean; view: View; step: number; lit: boolean; blank: boolean };
+  const initial: State = { open: true, view: 'welcome', step: 0, lit: false, blank: false };
+
+  defineScene<State>('gp-onboard', {
+    initial,
+    poster: { ...initial, view: 'home', step: 3, lit: true },
+    bind(stage) {
+      const browser = bindBrowser(stage);
+      const panel = bindPanel(stage);
+      return (s) => {
+        browser({ lit: s.lit, active: false, blank: s.blank });
+        panel(s);
+      };
+    },
+    async script(a) {
+      await a.wait(1700);
+      await a.click({ at: 'start', x: 0.72, y: 0.6 });
+      await a.set({ view: 'access' });
+      await a.wait(1700);
+      await a.click({ at: 'continue', x: 0.72, y: 0.6 });
+      await a.set({ view: 'scanning' });
+      await a.wait(700);
+      await a.set({ step: 1 });
+      await a.wait(750);
+      await a.set({ step: 2 });
+      await a.wait(750);
+      await a.set({ step: 3 });
+      await a.wait(350);
+      await a.set({ view: 'home', lit: true });
+      await a.wait(3000);
+
+      await a.click('reload');
+      await a.set({ open: false, blank: true });
+      await a.wait(300);
+      await a.set({ ...initial, open: false, blank: true });
+      await Promise.all([
+        a.move(HOME),
+        (async () => {
+          await a.wait(400);
+          await a.set({ blank: false });
+          await a.wait(200);
+          await a.set({ open: true });
+        })(),
+      ]);
+    },
+  });
+</script>
